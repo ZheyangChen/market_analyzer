@@ -1,0 +1,9 @@
+[project]
+name = "stock-project"
+version = "0.1.0"
+description = "Planning hub and early scaffolds for a modular stock tool ecosystem."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

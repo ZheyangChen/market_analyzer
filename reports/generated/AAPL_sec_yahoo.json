@@ -1,0 +1,482 @@
+{
+  "symbol": "AAPL",
+  "company": {
+    "profile": {
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "sector": "",
+      "industry": "",
+      "description": "",
+      "currency": "USD",
+      "exchange": "NasdaqGS"
+    },
+    "market_price": 291.13,
+    "market_cap": 4301839648890.0,
+    "enterprise_value": null,
+    "trailing_pe": 39.025469168900806,
+    "forward_pe": null,
+    "price_to_sales": 10.336960092103777,
+    "price_to_book": 58.3434778035615,
+    "ev_to_ebitda": null,
+    "peg_ratio": null,
+    "dividend_yield": null,
+    "financials": {
+      "annual": [
+        {
+          "period": "2025 FY",
+          "fiscal_year": 2025,
+          "revenue": 416161000000.0,
+          "gross_profit": 195201000000.0,
+          "operating_income": 133050000000.0,
+          "net_income": 112010000000.0,
+          "diluted_eps": 7.46,
+          "free_cash_flow": 98767000000.0,
+          "cash": 35934000000.0,
+          "total_debt": 98657000000.0,
+          "shareholders_equity": 73733000000.0,
+          "shares_outstanding": 14776353000.0
+        },
+        {
+          "period": "2024 FY",
+          "fiscal_year": 2024,
+          "revenue": 391035000000.0,
+          "gross_profit": 180683000000.0,
+          "operating_income": 123216000000.0,
+          "net_income": 93736000000.0,
+          "diluted_eps": 6.08,
+          "free_cash_flow": 108807000000.0,
+          "cash": 29943000000.0,
+          "total_debt": 106629000000.0,
+          "shareholders_equity": 56950000000.0,
+          "shares_outstanding": 15115823000.0
+        },
+        {
+          "period": "2023 FY",
+          "fiscal_year": 2023,
+          "revenue": 383285000000.0,
+          "gross_profit": 169148000000.0,
+          "operating_income": 114301000000.0,
+          "net_income": 96995000000.0,
+          "diluted_eps": 6.13,
+          "free_cash_flow": 99584000000.0,
+          "cash": 30737000000.0,
+          "total_debt": 111088000000.0,
+          "shareholders_equity": 62146000000.0,
+          "shares_outstanding": 15552752000.0
+        },
+        {
+          "period": "2022 FY",
+          "fiscal_year": 2022,
+          "revenue": 394328000000.0,
+          "gross_profit": 170782000000.0,
+          "operating_income": 119437000000.0,
+          "net_income": 99803000000.0,
+          "diluted_eps": 6.11,
+          "free_cash_flow": 111443000000.0,
+          "cash": 24977000000.0,
+          "total_debt": 120069000000.0,
+          "shareholders_equity": 50672000000.0,
+          "shares_outstanding": 15908118000.0
+        },
+        {
+          "period": "2021 FY",
+          "fiscal_year": 2021,
+          "revenue": 365817000000.0,
+          "gross_profit": 152836000000.0,
+          "operating_income": 108949000000.0,
+          "net_income": 94680000000.0,
+          "diluted_eps": 5.61,
+          "free_cash_flow": 92953000000.0,
+          "cash": 35929000000.0,
+          "total_debt": 124719000000.0,
+          "shareholders_equity": 63090000000.0,
+          "shares_outstanding": 16406397000.0
+        }
+      ],
+      "quarterly": [
+        {
+          "period": "2026 Q2",
+          "fiscal_year": 2026,
+          "revenue": 254940000000.0,
+          "gross_profit": 124012000000.0,
+          "operating_income": 86737000000.0,
+          "net_income": 71675000000.0,
+          "diluted_eps": 4.85,
+          "free_cash_flow": 78283000000.0,
+          "cash": 45572000000.0,
+          "total_debt": 84711000000.0,
+          "shareholders_equity": 106491000000.0,
+          "shares_outstanding": 14687356000.0
+        },
+        {
+          "period": "2026 Q1",
+          "fiscal_year": 2026,
+          "revenue": 143756000000.0,
+          "gross_profit": 69231000000.0,
+          "operating_income": 50852000000.0,
+          "net_income": 42097000000.0,
+          "diluted_eps": 2.84,
+          "free_cash_flow": 51552000000.0,
+          "cash": 45317000000.0,
+          "total_debt": 90509000000.0,
+          "shareholders_equity": 88190000000.0,
+          "shares_outstanding": 14681140000.0
+        },
+        {
+          "period": "2025 Q3",
+          "fiscal_year": 2025,
+          "revenue": 313695000000.0,
+          "gross_profit": 146860000000.0,
+          "operating_income": 100623000000.0,
+          "net_income": 84544000000.0,
+          "diluted_eps": 5.62,
+          "free_cash_flow": 72281000000.0,
+          "cash": 36269000000.0,
+          "total_debt": 101698000000.0,
+          "shareholders_equity": 65830000000.0,
+          "shares_outstanding": 14840390000.0
+        },
+        {
+          "period": "2025 Q2",
+          "fiscal_year": 2025,
+          "revenue": 219659000000.0,
+          "gross_profit": 103142000000.0,
+          "operating_income": 72421000000.0,
+          "net_income": 61110000000.0,
+          "diluted_eps": 4.05,
+          "free_cash_flow": 47876000000.0,
+          "cash": 28162000000.0,
+          "total_debt": 98186000000.0,
+          "shareholders_equity": 66796000000.0,
+          "shares_outstanding": 14935826000.0
+        },
+        {
+          "period": "2025 Q1",
+          "fiscal_year": 2025,
+          "revenue": 124300000000.0,
+          "gross_profit": 58275000000.0,
+          "operating_income": 42832000000.0,
+          "net_income": 36330000000.0,
+          "diluted_eps": 2.4,
+          "free_cash_flow": 26995000000.0,
+          "cash": 30299000000.0,
+          "total_debt": 96799000000.0,
+          "shareholders_equity": 66758000000.0,
+          "shares_outstanding": 15022073000.0
+        },
+        {
+          "period": "2024 Q3",
+          "fiscal_year": 2024,
+          "revenue": 296105000000.0,
+          "gross_profit": 136804000000.0,
+          "operating_income": 93625000000.0,
+          "net_income": 79000000000.0,
+          "diluted_eps": 5.11,
+          "free_cash_flow": 84904000000.0,
+          "cash": 26635000000.0,
+          "total_debt": 101304000000.0,
+          "shareholders_equity": 66708000000.0,
+          "shares_outstanding": 15204137000.0
+        },
+        {
+          "period": "2024 Q2",
+          "fiscal_year": 2024,
+          "revenue": 210328000000.0,
+          "gross_profit": 97126000000.0,
+          "operating_income": 68273000000.0,
+          "net_income": 57552000000.0,
+          "diluted_eps": 3.71,
+          "free_cash_flow": 58197000000.0,
+          "cash": 33921000000.0,
+          "total_debt": 104590000000.0,
+          "shareholders_equity": 74194000000.0,
+          "shares_outstanding": 15334082000.0
+        },
+        {
+          "period": "2024 Q1",
+          "fiscal_year": 2024,
+          "revenue": 119575000000.0,
+          "gross_profit": 54855000000.0,
+          "operating_income": 40373000000.0,
+          "net_income": 33916000000.0,
+          "diluted_eps": 2.18,
+          "free_cash_flow": 37503000000.0,
+          "cash": 41974000000.0,
+          "total_debt": 108040000000.0,
+          "shareholders_equity": 74100000000.0,
+          "shares_outstanding": 15441881000.0
+        }
+      ]
+    },
+    "prices": null,
+    "source_notes": [
+      "SEC EDGAR companyfacts API.",
+      "Yahoo Finance chart endpoint.",
+      "Yahoo Finance quote endpoint unavailable: could not fetch Yahoo Finance quote for AAPL: HTTP 401: {\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback\"}}}"
+    ]
+  },
+  "peer_group": {
+    "base_symbol": "AAPL",
+    "companies": [
+      {
+        "profile": {
+          "symbol": "AAPL",
+          "name": "Apple Inc.",
+          "sector": "",
+          "industry": "",
+          "description": "",
+          "currency": "USD",
+          "exchange": "NasdaqGS"
+        },
+        "market_price": 291.13,
+        "market_cap": 4301839648890.0,
+        "enterprise_value": null,
+        "trailing_pe": 39.025469168900806,
+        "forward_pe": null,
+        "price_to_sales": 10.336960092103777,
+        "price_to_book": 58.3434778035615,
+        "ev_to_ebitda": null,
+        "peg_ratio": null,
+        "dividend_yield": null,
+        "financials": {
+          "annual": [
+            {
+              "period": "2025 FY",
+              "fiscal_year": 2025,
+              "revenue": 416161000000.0,
+              "gross_profit": 195201000000.0,
+              "operating_income": 133050000000.0,
+              "net_income": 112010000000.0,
+              "diluted_eps": 7.46,
+              "free_cash_flow": 98767000000.0,
+              "cash": 35934000000.0,
+              "total_debt": 98657000000.0,
+              "shareholders_equity": 73733000000.0,
+              "shares_outstanding": 14776353000.0
+            },
+            {
+              "period": "2024 FY",
+              "fiscal_year": 2024,
+              "revenue": 391035000000.0,
+              "gross_profit": 180683000000.0,
+              "operating_income": 123216000000.0,
+              "net_income": 93736000000.0,
+              "diluted_eps": 6.08,
+              "free_cash_flow": 108807000000.0,
+              "cash": 29943000000.0,
+              "total_debt": 106629000000.0,
+              "shareholders_equity": 56950000000.0,
+              "shares_outstanding": 15115823000.0
+            },
+            {
+              "period": "2023 FY",
+              "fiscal_year": 2023,
+              "revenue": 383285000000.0,
+              "gross_profit": 169148000000.0,
+              "operating_income": 114301000000.0,
+              "net_income": 96995000000.0,
+              "diluted_eps": 6.13,
+              "free_cash_flow": 99584000000.0,
+              "cash": 30737000000.0,
+              "total_debt": 111088000000.0,
+              "shareholders_equity": 62146000000.0,
+              "shares_outstanding": 15552752000.0
+            },
+            {
+              "period": "2022 FY",
+              "fiscal_year": 2022,
+              "revenue": 394328000000.0,
+              "gross_profit": 170782000000.0,
+              "operating_income": 119437000000.0,
+              "net_income": 99803000000.0,
+              "diluted_eps": 6.11,
+              "free_cash_flow": 111443000000.0,
+              "cash": 24977000000.0,
+              "total_debt": 120069000000.0,
+              "shareholders_equity": 50672000000.0,
+              "shares_outstanding": 15908118000.0
+            },
+            {
+              "period": "2021 FY",
+              "fiscal_year": 2021,
+              "revenue": 365817000000.0,
+              "gross_profit": 152836000000.0,
+              "operating_income": 108949000000.0,
+              "net_income": 94680000000.0,
+              "diluted_eps": 5.61,
+              "free_cash_flow": 92953000000.0,
+              "cash": 35929000000.0,
+              "total_debt": 124719000000.0,
+              "shareholders_equity": 63090000000.0,
+              "shares_outstanding": 16406397000.0
+            }
+          ],
+          "quarterly": [
+            {
+              "period": "2026 Q2",
+              "fiscal_year": 2026,
+              "revenue": 254940000000.0,
+              "gross_profit": 124012000000.0,
+              "operating_income": 86737000000.0,
+              "net_income": 71675000000.0,
+              "diluted_eps": 4.85,
+              "free_cash_flow": 78283000000.0,
+              "cash": 45572000000.0,
+              "total_debt": 84711000000.0,
+              "shareholders_equity": 106491000000.0,
+              "shares_outstanding": 14687356000.0
+            },
+            {
+              "period": "2026 Q1",
+              "fiscal_year": 2026,
+              "revenue": 143756000000.0,
+              "gross_profit": 69231000000.0,
+              "operating_income": 50852000000.0,
+              "net_income": 42097000000.0,
+              "diluted_eps": 2.84,
+              "free_cash_flow": 51552000000.0,
+              "cash": 45317000000.0,
+              "total_debt": 90509000000.0,
+              "shareholders_equity": 88190000000.0,
+              "shares_outstanding": 14681140000.0
+            },
+            {
+              "period": "2025 Q3",
+              "fiscal_year": 2025,
+              "revenue": 313695000000.0,
+              "gross_profit": 146860000000.0,
+              "operating_income": 100623000000.0,
+              "net_income": 84544000000.0,
+              "diluted_eps": 5.62,
+              "free_cash_flow": 72281000000.0,
+              "cash": 36269000000.0,
+              "total_debt": 101698000000.0,
+              "shareholders_equity": 65830000000.0,
+              "shares_outstanding": 14840390000.0
+            },
+            {
+              "period": "2025 Q2",
+              "fiscal_year": 2025,
+              "revenue": 219659000000.0,
+              "gross_profit": 103142000000.0,
+              "operating_income": 72421000000.0,
+              "net_income": 61110000000.0,
+              "diluted_eps": 4.05,
+              "free_cash_flow": 47876000000.0,
+              "cash": 28162000000.0,
+              "total_debt": 98186000000.0,
+              "shareholders_equity": 66796000000.0,
+              "shares_outstanding": 14935826000.0
+            },
+            {
+              "period": "2025 Q1",
+              "fiscal_year": 2025,
+              "revenue": 124300000000.0,
+              "gross_profit": 58275000000.0,
+              "operating_income": 42832000000.0,
+              "net_income": 36330000000.0,
+              "diluted_eps": 2.4,
+              "free_cash_flow": 26995000000.0,
+              "cash": 30299000000.0,
+              "total_debt": 96799000000.0,
+              "shareholders_equity": 66758000000.0,
+              "shares_outstanding": 15022073000.0
+            },
+            {
+              "period": "2024 Q3",
+              "fiscal_year": 2024,
+              "revenue": 296105000000.0,
+              "gross_profit": 136804000000.0,
+              "operating_income": 93625000000.0,
+              "net_income": 79000000000.0,
+              "diluted_eps": 5.11,
+              "free_cash_flow": 84904000000.0,
+              "cash": 26635000000.0,
+              "total_debt": 101304000000.0,
+              "shareholders_equity": 66708000000.0,
+              "shares_outstanding": 15204137000.0
+            },
+            {
+              "period": "2024 Q2",
+              "fiscal_year": 2024,
+              "revenue": 210328000000.0,
+              "gross_profit": 97126000000.0,
+              "operating_income": 68273000000.0,
+              "net_income": 57552000000.0,
+              "diluted_eps": 3.71,
+              "free_cash_flow": 58197000000.0,
+              "cash": 33921000000.0,
+              "total_debt": 104590000000.0,
+              "shareholders_equity": 74194000000.0,
+              "shares_outstanding": 15334082000.0
+            },
+            {
+              "period": "2024 Q1",
+              "fiscal_year": 2024,
+              "revenue": 119575000000.0,
+              "gross_profit": 54855000000.0,
+              "operating_income": 40373000000.0,
+              "net_income": 33916000000.0,
+              "diluted_eps": 2.18,
+              "free_cash_flow": 37503000000.0,
+              "cash": 41974000000.0,
+              "total_debt": 108040000000.0,
+              "shareholders_equity": 74100000000.0,
+              "shares_outstanding": 15441881000.0
+            }
+          ]
+        },
+        "prices": null,
+        "source_notes": [
+          "SEC EDGAR companyfacts API.",
+          "Yahoo Finance chart endpoint.",
+          "Yahoo Finance quote endpoint unavailable: could not fetch Yahoo Finance quote for AAPL: HTTP 401: {\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback\"}}}"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "category": "profitability",
+      "title": "Profitability snapshot",
+      "summary": "Latest annual margins summarize how efficiently the company turns revenue into profit and cash.",
+      "score": 0.32380977554359974,
+      "evidence": {
+        "gross_margin": 0.4690516410716045,
+        "operating_margin": 0.31970799762591884,
+        "net_margin": 0.2691506412181824,
+        "free_cash_flow_margin": 0.23732882225869315
+      }
+    },
+    {
+      "category": "peer_comparison",
+      "title": "Peer comparison unavailable",
+      "summary": "Add peer symbols to compare valuation and operating quality against similar companies.",
+      "score": null,
+      "evidence": {}
+    },
+    {
+      "category": "valuation_multiples",
+      "title": "Current valuation multiples",
+      "summary": "Core market multiples provide a first-pass view of how much investors are paying for earnings, sales, and book value.",
+      "score": null,
+      "evidence": {
+        "trailing_pe": 39.025469168900806,
+        "forward_pe": null,
+        "price_to_sales": 10.336960092103777,
+        "price_to_book": 58.3434778035615,
+        "ev_to_ebitda": null,
+        "peg_ratio": null
+      }
+    }
+  ],
+  "valuation_range": null,
+  "label": "insufficient data",
+  "confidence": "low",
+  "short_summary": "There is not enough normalized market and valuation data to classify the stock yet.",
+  "source_notes": [
+    "SEC EDGAR companyfacts API.",
+    "Yahoo Finance chart endpoint.",
+    "Yahoo Finance quote endpoint unavailable: could not fetch Yahoo Finance quote for AAPL: HTTP 401: {\"finance\":{\"result\":null,\"error\":{\"code\":\"Unauthorized\",\"description\":\"User is unable to access this feature - https://bit.ly/yahoo-finance-api-feedback\"}}}"
+  ]
+}

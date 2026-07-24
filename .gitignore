@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.cache/
+
+# Local AI-agent memory and cross-agent handoff
+agent_exchange.md
+claude_memory.md
+codex_memory.md
