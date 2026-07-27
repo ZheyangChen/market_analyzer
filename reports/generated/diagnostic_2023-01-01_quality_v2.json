@@ -1,0 +1,4543 @@
+{
+  "schema_version": "market-analyzer.diagnostic-batch.v2",
+  "generated_at": "2026-07-26T20:47:57.887975+00:00",
+  "experiment": {
+    "as_of": "2023-01-01",
+    "horizon_days": 365,
+    "benchmark_symbol": "SPY",
+    "model_policy": "Frozen quality-vertical-slice.v2; no tuning during this run.",
+    "analysis_provider": "SecCompanyFactsProvider",
+    "outcome_provider": "YahooFinanceProvider",
+    "normalization_policy": "One shared candidate-plus-reference population for every candidate in the batch.",
+    "shared_reference_symbols": [
+      "AMD",
+      "INTC",
+      "GOOGL",
+      "ORCL",
+      "CRM",
+      "ADBE",
+      "SNAP",
+      "PINS",
+      "ADI",
+      "MRK",
+      "LLY",
+      "BMY",
+      "WBA",
+      "CI",
+      "HUM",
+      "CNC",
+      "V",
+      "MA",
+      "AXP",
+      "KR",
+      "MCHP",
+      "NXPI"
+    ],
+    "selection_warning": "Diagnostic cohort deliberately mixes known types of companies and is not an unbiased point-in-time market sample."
+  },
+  "summary": {
+    "case_count": 12,
+    "scored_count": 12,
+    "evaluated_count": 12,
+    "score_excess_return_spearman": 0.4125874125874126,
+    "mean_excess_return": 0.263218469694491,
+    "median_excess_return": -0.021982465917802063,
+    "positive_excess_rate": 0.5,
+    "high_score_count": 4,
+    "high_score_mean_excess_return": 0.64553642860201,
+    "high_score_median_excess_return": 0.5501195519763455,
+    "low_score_count": 3,
+    "low_score_mean_excess_return": -0.09725238401335441,
+    "low_score_median_excess_return": -0.1329434735297268,
+    "high_minus_low_mean_excess_return": 0.7427888126153644,
+    "high_minus_low_median_excess_return": 0.6830630255060723,
+    "buy_label_count": 4,
+    "buy_label_median_excess_return": 0.5501195519763455,
+    "buy_label_positive_excess_rate": 0.75
+  },
+  "rows": [
+    {
+      "symbol": "NVDA",
+      "reference_symbols": [
+        "AMD",
+        "INTC",
+        "AVGO",
+        "QCOM"
+      ],
+      "quality_opportunity_score_0_100": 68.15,
+      "decision_support_label": "no action",
+      "buy_score_0_100": 51.11,
+      "symbol_return_percent": 239.02,
+      "benchmark_return_percent": 26.18,
+      "excess_return_percentage_points": 212.84,
+      "realized_outcome_bucket": "strong outperformer",
+      "evaluation_error": null
+    },
+    {
+      "symbol": "MSFT",
+      "reference_symbols": [
+        "GOOGL",
+        "ORCL",
+        "CRM",
+        "ADBE"
+      ],
+      "quality_opportunity_score_0_100": 81.79,
+      "decision_support_label": "buy",
+      "buy_score_0_100": 61.34,
+      "symbol_return_percent": 58.19,
+      "benchmark_return_percent": 26.18,
+      "excess_return_percentage_points": 32.02,
+      "realized_outcome_bucket": "strong outperformer",
+      "evaluation_error": null
+    },
+    {
+      "symbol": "META",
+      "reference_symbols": [
+        "GOOGL",
+        "SNAP",
+        "PINS"
+      ],
+      "quality_opportunity_score_0_100": 82.49,
+      "decision_support_label": "buy",
+      "buy_score_0_100": 61.87,
+      "symbol_return_percent": 194.13,
+      "benchmark_return_percent": 26.18,
+      "excess_return_percentage_points": 167.96,
+      "realized_outcome_bucket": "strong outperformer",
+      "evaluation_error": null
+    },
+    {
+      "symbol": "AVGO",
+      "reference_symbols": [
+        "QCOM",
+        "TXN",
+        "ADI"
+      ],
+      "quality_opportunity_score_0_100": 90.18,
+      "decision_support_label": "buy",
+      "buy_score_0_100": 67.63,
+      "symbol_return_percent": 104.18,
+      "benchmark_return_percent": 26.18,
+      "excess_return_percentage_points": 78.01,
+      "realized_outcome_bucket": "strong outperformer",
+      "evaluation_error": null
+    },
+    {
+      "symbol": "PFE",
+      "reference_symbols": [
+        "MRK",
+        "LLY",
+        "BMY"
+      ],
+      "quality_opportunity_score_0_100": 67.41,
+      "decision_support_label": "no action",
+      "buy_score_0_100": 50.56,
+      "symbol_return_percent": -41.26,
+      "benchmark_return_percent": 26.18,
+      "excess_return_percentage_points": -67.44,
+      "realized_outcome_bucket": "severe underperformer",
+      "evaluation_error": null
+    },
+    {
+      "symbol": "CVS",
+      "reference_symbols": [
+        "WBA",
+        "CI",
+        "HUM",
+        "CNC"
+      ],
+      "quality_opportunity_score_0_100": 21.88,
+      "decision_support_label": "no action",
+      "buy_score_0_100": 16.41,
+      "symbol_return_percent": -12.53,
+      "benchmark_return_percent": 26.18,
+      "excess_return_percentage_points": -38.71,
+      "realized_outcome_bucket": "severe underperformer",
+      "evaluation_error": null
+    },
+    {
+      "symbol": "PYPL",
+      "reference_symbols": [
+        "V",
+        "MA",
+        "AXP"
+      ],
+      "quality_opportunity_score_0_100": 47.32,
+      "decision_support_label": "no action",
+      "buy_score_0_100": 35.49,
+      "symbol_return_percent": -13.77,
+      "benchmark_return_percent": 26.18,
+      "excess_return_percentage_points": -39.95,
+      "realized_outcome_bucket": "severe underperformer",
+      "evaluation_error": null
+    },
+    {
+      "symbol": "TGT",
+      "reference_symbols": [
+        "WMT",
+        "COST",
+        "KR"
+      ],
+      "quality_opportunity_score_0_100": 29.87,
+      "decision_support_label": "no action",
+      "buy_score_0_100": 22.4,
+      "symbol_return_percent": -1.35,
+      "benchmark_return_percent": 26.18,
+      "excess_return_percentage_points": -27.53,
+      "realized_outcome_bucket": "severe underperformer",
+      "evaluation_error": null
+    },
+    {
+      "symbol": "WMT",
+      "reference_symbols": [
+        "COST",
+        "TGT",
+        "KR"
+      ],
+      "quality_opportunity_score_0_100": 16.29,
+      "decision_support_label": "no action",
+      "buy_score_0_100": 12.22,
+      "symbol_return_percent": 12.88,
+      "benchmark_return_percent": 26.18,
+      "excess_return_percentage_points": -13.29,
+      "realized_outcome_bucket": "underperformer",
+      "evaluation_error": null
+    },
+    {
+      "symbol": "COST",
+      "reference_symbols": [
+        "WMT",
+        "TGT",
+        "KR"
+      ],
+      "quality_opportunity_score_0_100": 9.19,
+      "decision_support_label": "no action",
+      "buy_score_0_100": 6.89,
+      "symbol_return_percent": 49.0,
+      "benchmark_return_percent": 26.18,
+      "excess_return_percentage_points": 22.83,
+      "realized_outcome_bucket": "outperformer",
+      "evaluation_error": null
+    },
+    {
+      "symbol": "QCOM",
+      "reference_symbols": [
+        "AVGO",
+        "TXN",
+        "ADI"
+      ],
+      "quality_opportunity_score_0_100": 56.4,
+      "decision_support_label": "no action",
+      "buy_score_0_100": 42.3,
+      "symbol_return_percent": 35.07,
+      "benchmark_return_percent": 26.18,
+      "excess_return_percentage_points": 8.9,
+      "realized_outcome_bucket": "outperformer",
+      "evaluation_error": null
+    },
+    {
+      "symbol": "TXN",
+      "reference_symbols": [
+        "ADI",
+        "MCHP",
+        "NXPI"
+      ],
+      "quality_opportunity_score_0_100": 86.84,
+      "decision_support_label": "buy",
+      "buy_score_0_100": 65.13,
+      "symbol_return_percent": 6.41,
+      "benchmark_return_percent": 26.18,
+      "excess_return_percentage_points": -19.77,
+      "realized_outcome_bucket": "underperformer",
+      "evaluation_error": null
+    }
+  ],
+  "shared_analysis": {
+    "schema_version": "market-analyzer.layered.v1",
+    "generated_at": "2026-07-26T20:47:57.894228+00:00",
+    "analysis": {
+      "mode": "supplied_candidates",
+      "as_of": "2023-01-01",
+      "horizon_days": 365,
+      "candidate_symbols": [
+        "NVDA",
+        "MSFT",
+        "META",
+        "AVGO",
+        "PFE",
+        "CVS",
+        "PYPL",
+        "TGT",
+        "WMT",
+        "COST",
+        "QCOM",
+        "TXN"
+      ],
+      "reference_symbols": [
+        "AMD",
+        "INTC",
+        "GOOGL",
+        "ORCL",
+        "CRM",
+        "ADBE",
+        "SNAP",
+        "PINS",
+        "ADI",
+        "MRK",
+        "LLY",
+        "BMY",
+        "WBA",
+        "CI",
+        "HUM",
+        "CNC",
+        "V",
+        "MA",
+        "AXP",
+        "KR",
+        "MCHP",
+        "NXPI"
+      ]
+    },
+    "model": {
+      "version": "quality-vertical-slice.v2",
+      "active_dimensions": [
+        "quality"
+      ],
+      "scoring_mechanics": {
+        "dimension_score": "Cross-sectional percentile in [0,1] over the candidate-plus-reference population on the as-of date; higher is always more favourable. Composite dimensions standardise each component separately, combine the available components by weight, then shrink toward 0.5 in proportion to the missing component weight.",
+        "opportunity_score": "Weighted mean of the available dimension scores (equal weights by default).",
+        "uncertainty": "0.5 * (1 - dimension_coverage) + 0.5 * dimension_disagreement.",
+        "buy_score": "opportunity_score * (1 - uncertainty), rescaled to 0-100.",
+        "sell_score": "(1 - opportunity_score) * (1 - uncertainty), rescaled to 0-100.",
+        "decision_support_label": "Thresholds applied to the opportunity score, with a dead band so an existing holding is retained at a level that would not justify a new position."
+      },
+      "limitations": [
+        "Prototype vertical slice: quality is the only active dimension.",
+        "No valuation, momentum, industry, technology-edge, sentiment, or macro score.",
+        "Reference symbols are a disclosed starting set, not point-in-time peer membership.",
+        "Historical fundamental cross-validation is not yet available from a second point-in-time provider.",
+        "Scores are experimental decision support, not trade instructions."
+      ]
+    },
+    "candidates": [
+      {
+        "symbol": "NVDA",
+        "layer_1": {
+          "snapshot": {
+            "profile": {
+              "symbol": "NVDA",
+              "name": "NVIDIA CORP",
+              "sector": "",
+              "industry": "",
+              "description": "",
+              "currency": "USD",
+              "exchange": ""
+            },
+            "market_price": null,
+            "market_price_basis": "",
+            "market_cap": null,
+            "enterprise_value": null,
+            "trailing_pe": null,
+            "forward_pe": null,
+            "price_to_sales": null,
+            "price_to_book": null,
+            "ev_to_ebitda": null,
+            "peg_ratio": null,
+            "dividend_yield": null,
+            "financials": {
+              "annual": [
+                {
+                  "period": "2022 FY",
+                  "fiscal_year": 2022,
+                  "revenue": 26914000000.0,
+                  "gross_profit": 17475000000.0,
+                  "operating_income": 10041000000.0,
+                  "net_income": 9752000000.0,
+                  "diluted_eps": 3.85,
+                  "free_cash_flow": null,
+                  "cash": 1990000000.0,
+                  "total_debt": 10946000000.0,
+                  "shareholders_equity": 26612000000.0,
+                  "shares_outstanding": 2510000000.0
+                },
+                {
+                  "period": "2021 FY",
+                  "fiscal_year": 2021,
+                  "revenue": 16675000000.0,
+                  "gross_profit": 10396000000.0,
+                  "operating_income": 4532000000.0,
+                  "net_income": 4332000000.0,
+                  "diluted_eps": 1.73,
+                  "free_cash_flow": null,
+                  "cash": 847000000.0,
+                  "total_debt": 6963000000.0,
+                  "shareholders_equity": 16893000000.0,
+                  "shares_outstanding": 620000000.0
+                },
+                {
+                  "period": "2020 FY",
+                  "fiscal_year": 2020,
+                  "revenue": 10918000000.0,
+                  "gross_profit": 6768000000.0,
+                  "operating_income": 2846000000.0,
+                  "net_income": 2796000000.0,
+                  "diluted_eps": 1.13,
+                  "free_cash_flow": null,
+                  "cash": 10896000000.0,
+                  "total_debt": 1991000000.0,
+                  "shareholders_equity": 12204000000.0,
+                  "shares_outstanding": 612000000.0
+                },
+                {
+                  "period": "2019 FY",
+                  "fiscal_year": 2019,
+                  "revenue": 11716000000.0,
+                  "gross_profit": 7171000000.0,
+                  "operating_income": 3804000000.0,
+                  "net_income": 4141000000.0,
+                  "diluted_eps": 6.63,
+                  "free_cash_flow": null,
+                  "cash": 782000000.0,
+                  "total_debt": 0.0,
+                  "shareholders_equity": 9342000000.0,
+                  "shares_outstanding": 606000000.0
+                },
+                {
+                  "period": "2018 FY",
+                  "fiscal_year": 2018,
+                  "revenue": 9714000000.0,
+                  "gross_profit": 5822000000.0,
+                  "operating_income": 3210000000.0,
+                  "net_income": 3047000000.0,
+                  "diluted_eps": 4.82,
+                  "free_cash_flow": null,
+                  "cash": 4002000000.0,
+                  "total_debt": 1985000000.0,
+                  "shareholders_equity": 7471000000.0,
+                  "shares_outstanding": 604636210.0
+                }
+              ],
+              "quarterly": [
+                {
+                  "period": "2023 Q3",
+                  "fiscal_year": 2023,
+                  "revenue": 5931000000.0,
+                  "gross_profit": 3177000000.0,
+                  "operating_income": 601000000.0,
+                  "net_income": 680000000.0,
+                  "diluted_eps": 0.27,
+                  "free_cash_flow": null,
+                  "cash": 2800000000.0,
+                  "total_debt": 10950000000.0,
+                  "shareholders_equity": 21349000000.0,
+                  "shares_outstanding": 2460000000.0
+                },
+                {
+                  "period": "2023 Q2",
+                  "fiscal_year": 2023,
+                  "revenue": 6704000000.0,
+                  "gross_profit": 2915000000.0,
+                  "operating_income": 499000000.0,
+                  "net_income": 656000000.0,
+                  "diluted_eps": 0.26,
+                  "free_cash_flow": null,
+                  "cash": 3013000000.0,
+                  "total_debt": 10949000000.0,
+                  "shareholders_equity": 23851000000.0,
+                  "shares_outstanding": 2490000000.0
+                },
+                {
+                  "period": "2023 Q1",
+                  "fiscal_year": 2023,
+                  "revenue": 8288000000.0,
+                  "gross_profit": 5431000000.0,
+                  "operating_income": 1868000000.0,
+                  "net_income": 1618000000.0,
+                  "diluted_eps": 0.64,
+                  "free_cash_flow": null,
+                  "cash": 3887000000.0,
+                  "total_debt": 10947000000.0,
+                  "shareholders_equity": 26320000000.0,
+                  "shares_outstanding": 2500000000.0
+                },
+                {
+                  "period": "2022 Q3",
+                  "fiscal_year": 2022,
+                  "revenue": 7103000000.0,
+                  "gross_profit": 4631000000.0,
+                  "operating_income": 2671000000.0,
+                  "net_income": 2464000000.0,
+                  "diluted_eps": 0.97,
+                  "free_cash_flow": 1297000000.0,
+                  "cash": 1288000000.0,
+                  "total_debt": 10944000000.0,
+                  "shareholders_equity": 23798000000.0,
+                  "shares_outstanding": 2500000000.0
+                },
+                {
+                  "period": "2022 Q2",
+                  "fiscal_year": 2022,
+                  "revenue": 6507000000.0,
+                  "gross_profit": 4215000000.0,
+                  "operating_income": 2444000000.0,
+                  "net_income": 2374000000.0,
+                  "diluted_eps": 0.94,
+                  "free_cash_flow": 2499000000.0,
+                  "cash": 5628000000.0,
+                  "total_debt": 11943000000.0,
+                  "shareholders_equity": 21147000000.0,
+                  "shares_outstanding": 2500000000.0
+                },
+                {
+                  "period": "2022 Q1",
+                  "fiscal_year": 2022,
+                  "revenue": 5661000000.0,
+                  "gross_profit": 3629000000.0,
+                  "operating_income": 1956000000.0,
+                  "net_income": 1912000000.0,
+                  "diluted_eps": 0.76,
+                  "free_cash_flow": 1576000000.0,
+                  "cash": 978000000.0,
+                  "total_debt": 6963000000.0,
+                  "shareholders_equity": 18774000000.0,
+                  "shares_outstanding": 623000000.0
+                },
+                {
+                  "period": "2021 Q3",
+                  "fiscal_year": 2021,
+                  "revenue": 4726000000.0,
+                  "gross_profit": 2960000000.0,
+                  "operating_income": 1398000000.0,
+                  "net_income": 1336000000.0,
+                  "diluted_eps": 0.53,
+                  "free_cash_flow": null,
+                  "cash": 2251000000.0,
+                  "total_debt": 5963000000.0,
+                  "shareholders_equity": 15334000000.0,
+                  "shares_outstanding": 619000000.0
+                },
+                {
+                  "period": "2020 Q2",
+                  "fiscal_year": 2020,
+                  "revenue": 3866000000.0,
+                  "gross_profit": 2275000000.0,
+                  "operating_income": 651000000.0,
+                  "net_income": 622000000.0,
+                  "diluted_eps": 0.25,
+                  "free_cash_flow": 1350000000.0,
+                  "cash": 3274000000.0,
+                  "total_debt": 0.0,
+                  "shareholders_equity": 13914000000.0,
+                  "shares_outstanding": 617000000.0
+                }
+              ]
+            },
+            "prices": null,
+            "source_notes": [
+              "SEC EDGAR companyfacts API.",
+              "Point-in-time view: only facts filed on or before 2023-01-01 were used.",
+              "Quarterly cash-flow figures are derived by differencing consecutive year-to-date filings, because SEC 10-Q cash-flow statements are cumulative rather than discrete."
+            ],
+            "point_in_time_as_of": "2023-01-01"
+          },
+          "point_in_time_verified": true,
+          "collection_error": null
+        },
+        "layer_2": {
+          "measurements": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.41553342746030564,
+              "inputs": {
+                "gross_margin": 0.6492903321691313,
+                "operating_margin": 0.3730772088875678,
+                "net_margin": 0.3623393029649996,
+                "free_cash_flow_margin": null,
+                "period": "2022 FY"
+              },
+              "note": "missing free_cash_flow_margin"
+            }
+          ],
+          "scores": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.41553342746030564,
+              "score_0_1": 0.681525,
+              "score_0_100": 68.15,
+              "reference_count": 33,
+              "percentile_granularity_0_100": 3.12,
+              "component_coverage_0_1": 0.6,
+              "component_scores_0_1": {
+                "operating_margin": 0.821429,
+                "net_margin": 0.90625,
+                "gross_margin": 0.538462
+              },
+              "note": "scored on 60% of component weight and shrunk toward neutral; missing free_cash_flow_margin"
+            }
+          ]
+        },
+        "layer_3": {
+          "horizon_days": 365,
+          "opportunity_score_0_1": 0.681525,
+          "opportunity_score_0_100": 68.15,
+          "uncertainty_0_1": 0.25,
+          "coverage_0_1": 1.0,
+          "context_notes": [
+            "no market-regime input; view is stock-specific only"
+          ]
+        },
+        "layer_4": {
+          "candidate_rank": 5,
+          "candidate_count": 12,
+          "buy_score_0_100": 51.11,
+          "sell_score_0_100": 23.89,
+          "decision_support_label": "no action",
+          "rationale": "opportunity score 68% is below the 70% entry threshold"
+        }
+      },
+      {
+        "symbol": "MSFT",
+        "layer_1": {
+          "snapshot": {
+            "profile": {
+              "symbol": "MSFT",
+              "name": "MICROSOFT CORPORATION",
+              "sector": "",
+              "industry": "",
+              "description": "",
+              "currency": "USD",
+              "exchange": ""
+            },
+            "market_price": null,
+            "market_price_basis": "",
+            "market_cap": null,
+            "enterprise_value": null,
+            "trailing_pe": null,
+            "forward_pe": null,
+            "price_to_sales": null,
+            "price_to_book": null,
+            "ev_to_ebitda": null,
+            "peg_ratio": null,
+            "dividend_yield": null,
+            "financials": {
+              "annual": [
+                {
+                  "period": "2022 FY",
+                  "fiscal_year": 2022,
+                  "revenue": 198270000000.0,
+                  "gross_profit": 135620000000.0,
+                  "operating_income": 83383000000.0,
+                  "net_income": 72738000000.0,
+                  "diluted_eps": 9.65,
+                  "free_cash_flow": 65149000000.0,
+                  "cash": 13931000000.0,
+                  "total_debt": 49781000000.0,
+                  "shareholders_equity": 166542000000.0,
+                  "shares_outstanding": 7457891872.0
+                },
+                {
+                  "period": "2021 FY",
+                  "fiscal_year": 2021,
+                  "revenue": 168088000000.0,
+                  "gross_profit": 115856000000.0,
+                  "operating_income": 69916000000.0,
+                  "net_income": 61271000000.0,
+                  "diluted_eps": 8.05,
+                  "free_cash_flow": 56118000000.0,
+                  "cash": 14224000000.0,
+                  "total_debt": 58146000000.0,
+                  "shareholders_equity": 141988000000.0,
+                  "shares_outstanding": 7514891248.0
+                },
+                {
+                  "period": "2020 FY",
+                  "fiscal_year": 2020,
+                  "revenue": 143015000000.0,
+                  "gross_profit": 96937000000.0,
+                  "operating_income": 52959000000.0,
+                  "net_income": 44281000000.0,
+                  "diluted_eps": 5.76,
+                  "free_cash_flow": 45234000000.0,
+                  "cash": 13576000000.0,
+                  "total_debt": 63327000000.0,
+                  "shareholders_equity": 118304000000.0,
+                  "shares_outstanding": 7567652935.0
+                },
+                {
+                  "period": "2019 FY",
+                  "fiscal_year": 2019,
+                  "revenue": 125843000000.0,
+                  "gross_profit": 82933000000.0,
+                  "operating_income": 42959000000.0,
+                  "net_income": 39240000000.0,
+                  "diluted_eps": 5.06,
+                  "free_cash_flow": 38260000000.0,
+                  "cash": 11356000000.0,
+                  "total_debt": 72178000000.0,
+                  "shareholders_equity": 102330000000.0,
+                  "shares_outstanding": 7635409400.0
+                },
+                {
+                  "period": "2018 FY",
+                  "fiscal_year": 2018,
+                  "revenue": 110360000000.0,
+                  "gross_profit": 72007000000.0,
+                  "operating_income": 35058000000.0,
+                  "net_income": 16571000000.0,
+                  "diluted_eps": 2.13,
+                  "free_cash_flow": 32252000000.0,
+                  "cash": 11946000000.0,
+                  "total_debt": 76240000000.0,
+                  "shareholders_equity": 82718000000.0,
+                  "shares_outstanding": 7668217316.0
+                }
+              ],
+              "quarterly": [
+                {
+                  "period": "2023 Q1",
+                  "fiscal_year": 2023,
+                  "revenue": 50122000000.0,
+                  "gross_profit": 34670000000.0,
+                  "operating_income": 21518000000.0,
+                  "net_income": 17556000000.0,
+                  "diluted_eps": 2.35,
+                  "free_cash_flow": 16915000000.0,
+                  "cash": 22884000000.0,
+                  "total_debt": 48622000000.0,
+                  "shareholders_equity": 173566000000.0,
+                  "shares_outstanding": 7454473144.0
+                },
+                {
+                  "period": "2022 Q3",
+                  "fiscal_year": 2022,
+                  "revenue": 49360000000.0,
+                  "gross_profit": 33745000000.0,
+                  "operating_income": 20364000000.0,
+                  "net_income": 16728000000.0,
+                  "diluted_eps": 2.22,
+                  "free_cash_flow": 20046000000.0,
+                  "cash": 12498000000.0,
+                  "total_debt": 49926000000.0,
+                  "shareholders_equity": 162924000000.0,
+                  "shares_outstanding": 7479033135.0
+                },
+                {
+                  "period": "2022 Q2",
+                  "fiscal_year": 2022,
+                  "revenue": 51728000000.0,
+                  "gross_profit": 34768000000.0,
+                  "operating_income": 22247000000.0,
+                  "net_income": 18765000000.0,
+                  "diluted_eps": 2.48,
+                  "free_cash_flow": 8615000000.0,
+                  "cash": 20604000000.0,
+                  "total_debt": 53258000000.0,
+                  "shareholders_equity": 160010000000.0,
+                  "shares_outstanding": 7496866428.0
+                },
+                {
+                  "period": "2022 Q1",
+                  "fiscal_year": 2022,
+                  "revenue": 45317000000.0,
+                  "gross_profit": 31671000000.0,
+                  "operating_income": 20238000000.0,
+                  "net_income": 20505000000.0,
+                  "diluted_eps": 2.71,
+                  "free_cash_flow": 18730000000.0,
+                  "cash": 19165000000.0,
+                  "total_debt": 53288000000.0,
+                  "shareholders_equity": 151978000000.0,
+                  "shares_outstanding": 7507980444.0
+                },
+                {
+                  "period": "2021 Q3",
+                  "fiscal_year": 2021,
+                  "revenue": 41706000000.0,
+                  "gross_profit": 28661000000.0,
+                  "operating_income": 17048000000.0,
+                  "net_income": 15457000000.0,
+                  "diluted_eps": 2.03,
+                  "free_cash_flow": 17090000000.0,
+                  "cash": 13702000000.0,
+                  "total_debt": 58058000000.0,
+                  "shareholders_equity": 134505000000.0,
+                  "shares_outstanding": 7531574551.0
+                },
+                {
+                  "period": "2021 Q2",
+                  "fiscal_year": 2021,
+                  "revenue": 43076000000.0,
+                  "gross_profit": 28882000000.0,
+                  "operating_income": 17897000000.0,
+                  "net_income": 15463000000.0,
+                  "diluted_eps": 2.03,
+                  "free_cash_flow": 8342000000.0,
+                  "cash": 14432000000.0,
+                  "total_debt": 60523000000.0,
+                  "shareholders_equity": 130236000000.0,
+                  "shares_outstanding": 7542215767.0
+                },
+                {
+                  "period": "2021 Q1",
+                  "fiscal_year": 2021,
+                  "revenue": 37154000000.0,
+                  "gross_profit": 26152000000.0,
+                  "operating_income": 15876000000.0,
+                  "net_income": 13893000000.0,
+                  "diluted_eps": 1.82,
+                  "free_cash_flow": 14428000000.0,
+                  "cash": 17205000000.0,
+                  "total_debt": 63552000000.0,
+                  "shareholders_equity": 123392000000.0,
+                  "shares_outstanding": 7560495969.0
+                },
+                {
+                  "period": "2020 Q4",
+                  "fiscal_year": 2020,
+                  "revenue": 38033000000.0,
+                  "gross_profit": 25694000000.0,
+                  "operating_income": 13407000000.0,
+                  "net_income": 11202000000.0,
+                  "diluted_eps": 1.46,
+                  "free_cash_flow": 13929000000.0,
+                  "cash": 13576000000.0,
+                  "total_debt": 63327000000.0,
+                  "shareholders_equity": 118304000000.0,
+                  "shares_outstanding": 7567652935.0
+                }
+              ]
+            },
+            "prices": null,
+            "source_notes": [
+              "SEC EDGAR companyfacts API.",
+              "Point-in-time view: only facts filed on or before 2023-01-01 were used.",
+              "Quarterly cash-flow figures are derived by differencing consecutive year-to-date filings, because SEC 10-Q cash-flow statements are cumulative rather than discrete."
+            ],
+            "point_in_time_as_of": "2023-01-01"
+          },
+          "point_in_time_verified": true,
+          "collection_error": null
+        },
+        "layer_2": {
+          "measurements": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.39937509456801334,
+              "inputs": {
+                "gross_margin": 0.684016744842891,
+                "operating_margin": 0.4205527815604983,
+                "net_margin": 0.3668633681343622,
+                "free_cash_flow_margin": 0.3285872799717557,
+                "period": "2022 FY"
+              },
+              "note": ""
+            }
+          ],
+          "scores": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.39937509456801334,
+              "score_0_1": 0.817921,
+              "score_0_100": 81.79,
+              "reference_count": 33,
+              "percentile_granularity_0_100": 3.12,
+              "component_coverage_0_1": 1.0,
+              "component_scores_0_1": {
+                "free_cash_flow_margin": 0.733333,
+                "operating_margin": 0.892857,
+                "net_margin": 0.9375,
+                "gross_margin": 0.692308
+              },
+              "note": ""
+            }
+          ]
+        },
+        "layer_3": {
+          "horizon_days": 365,
+          "opportunity_score_0_1": 0.817921,
+          "opportunity_score_0_100": 81.79,
+          "uncertainty_0_1": 0.25,
+          "coverage_0_1": 1.0,
+          "context_notes": [
+            "no market-regime input; view is stock-specific only"
+          ]
+        },
+        "layer_4": {
+          "candidate_rank": 4,
+          "candidate_count": 12,
+          "buy_score_0_100": 61.34,
+          "sell_score_0_100": 13.66,
+          "decision_support_label": "buy",
+          "rationale": "reference-normalized opportunity score 82% clears the 70% entry threshold plus a 10% switching-cost margin"
+        }
+      },
+      {
+        "symbol": "META",
+        "layer_1": {
+          "snapshot": {
+            "profile": {
+              "symbol": "META",
+              "name": "Meta Platforms, Inc.",
+              "sector": "",
+              "industry": "",
+              "description": "",
+              "currency": "USD",
+              "exchange": ""
+            },
+            "market_price": null,
+            "market_price_basis": "",
+            "market_cap": null,
+            "enterprise_value": null,
+            "trailing_pe": null,
+            "forward_pe": null,
+            "price_to_sales": null,
+            "price_to_book": null,
+            "ev_to_ebitda": null,
+            "peg_ratio": null,
+            "dividend_yield": null,
+            "financials": {
+              "annual": [
+                {
+                  "period": "2021 FY",
+                  "fiscal_year": 2021,
+                  "revenue": 117929000000.0,
+                  "gross_profit": 95280000000.0,
+                  "operating_income": 46753000000.0,
+                  "net_income": 39370000000.0,
+                  "diluted_eps": 13.77,
+                  "free_cash_flow": 39116000000.0,
+                  "cash": 16601000000.0,
+                  "total_debt": 0.0,
+                  "shareholders_equity": 124879000000.0,
+                  "shares_outstanding": null
+                },
+                {
+                  "period": "2020 FY",
+                  "fiscal_year": 2020,
+                  "revenue": 85965000000.0,
+                  "gross_profit": 69273000000.0,
+                  "operating_income": 32671000000.0,
+                  "net_income": 29146000000.0,
+                  "diluted_eps": 10.09,
+                  "free_cash_flow": 23632000000.0,
+                  "cash": 17576000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 128290000000.0,
+                  "shares_outstanding": null
+                },
+                {
+                  "period": "2019 FY",
+                  "fiscal_year": 2019,
+                  "revenue": 70697000000.0,
+                  "gross_profit": 57927000000.0,
+                  "operating_income": 23986000000.0,
+                  "net_income": 18485000000.0,
+                  "diluted_eps": 6.43,
+                  "free_cash_flow": 21212000000.0,
+                  "cash": 19079000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 101054000000.0,
+                  "shares_outstanding": null
+                },
+                {
+                  "period": "2018 FY",
+                  "fiscal_year": 2018,
+                  "revenue": 55838000000.0,
+                  "gross_profit": 46483000000.0,
+                  "operating_income": 24913000000.0,
+                  "net_income": 22112000000.0,
+                  "diluted_eps": 7.57,
+                  "free_cash_flow": 15359000000.0,
+                  "cash": 10019000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 84127000000.0,
+                  "shares_outstanding": null
+                },
+                {
+                  "period": "2017 FY",
+                  "fiscal_year": 2017,
+                  "revenue": 40653000000.0,
+                  "gross_profit": 35199000000.0,
+                  "operating_income": 20203000000.0,
+                  "net_income": 15934000000.0,
+                  "diluted_eps": 5.39,
+                  "free_cash_flow": 17483000000.0,
+                  "cash": 8079000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 74347000000.0,
+                  "shares_outstanding": null
+                }
+              ],
+              "quarterly": [
+                {
+                  "period": "2022 Q3",
+                  "fiscal_year": 2022,
+                  "revenue": 27714000000.0,
+                  "gross_profit": 21998000000.0,
+                  "operating_income": 5664000000.0,
+                  "net_income": 4395000000.0,
+                  "diluted_eps": 1.64,
+                  "free_cash_flow": 317000000.0,
+                  "cash": 14308000000.0,
+                  "total_debt": 9922000000.0,
+                  "shareholders_equity": 124094000000.0,
+                  "shares_outstanding": null
+                },
+                {
+                  "period": "2022 Q2",
+                  "fiscal_year": 2022,
+                  "revenue": 28822000000.0,
+                  "gross_profit": 23630000000.0,
+                  "operating_income": 8358000000.0,
+                  "net_income": 6687000000.0,
+                  "diluted_eps": 2.46,
+                  "free_cash_flow": 4624000000.0,
+                  "cash": 12681000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 125767000000.0,
+                  "shares_outstanding": null
+                },
+                {
+                  "period": "2022 Q1",
+                  "fiscal_year": 2022,
+                  "revenue": 27908000000.0,
+                  "gross_profit": 21903000000.0,
+                  "operating_income": 8524000000.0,
+                  "net_income": 7465000000.0,
+                  "diluted_eps": 2.72,
+                  "free_cash_flow": 8635000000.0,
+                  "cash": 14886000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 123228000000.0,
+                  "shares_outstanding": null
+                },
+                {
+                  "period": "2021 Q3",
+                  "fiscal_year": 2021,
+                  "revenue": 29010000000.0,
+                  "gross_profit": 23239000000.0,
+                  "operating_income": 10423000000.0,
+                  "net_income": 9194000000.0,
+                  "diluted_eps": 3.22,
+                  "free_cash_flow": 9744000000.0,
+                  "cash": 14496000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 133360000000.0,
+                  "shares_outstanding": null
+                },
+                {
+                  "period": "2021 Q2",
+                  "fiscal_year": 2021,
+                  "revenue": 29077000000.0,
+                  "gross_profit": 23678000000.0,
+                  "operating_income": 12367000000.0,
+                  "net_income": 10394000000.0,
+                  "diluted_eps": 3.61,
+                  "free_cash_flow": 8606000000.0,
+                  "cash": 16186000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 138227000000.0,
+                  "shares_outstanding": null
+                },
+                {
+                  "period": "2021 Q1",
+                  "fiscal_year": 2021,
+                  "revenue": 26171000000.0,
+                  "gross_profit": 21040000000.0,
+                  "operating_income": 11378000000.0,
+                  "net_income": 9497000000.0,
+                  "diluted_eps": 3.3,
+                  "free_cash_flow": 7939000000.0,
+                  "cash": 19513000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 133657000000.0,
+                  "shares_outstanding": null
+                },
+                {
+                  "period": "2020 Q3",
+                  "fiscal_year": 2020,
+                  "revenue": 21470000000.0,
+                  "gross_profit": 17276000000.0,
+                  "operating_income": 8040000000.0,
+                  "net_income": 7846000000.0,
+                  "diluted_eps": 2.71,
+                  "free_cash_flow": 6140000000.0,
+                  "cash": 11617000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 117731000000.0,
+                  "shares_outstanding": null
+                },
+                {
+                  "period": "2020 Q2",
+                  "fiscal_year": 2020,
+                  "revenue": 18687000000.0,
+                  "gross_profit": 14858000000.0,
+                  "operating_income": 5963000000.0,
+                  "net_income": 5178000000.0,
+                  "diluted_eps": 1.8,
+                  "free_cash_flow": 622000000.0,
+                  "cash": 21045000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 110447000000.0,
+                  "shares_outstanding": null
+                }
+              ]
+            },
+            "prices": null,
+            "source_notes": [
+              "SEC EDGAR companyfacts API.",
+              "Point-in-time view: only facts filed on or before 2023-01-01 were used.",
+              "Quarterly cash-flow figures are derived by differencing consecutive year-to-date filings, because SEC 10-Q cash-flow statements are cumulative rather than discrete."
+            ],
+            "point_in_time_as_of": "2023-01-01"
+          },
+          "point_in_time_verified": true,
+          "collection_error": null
+        },
+        "layer_2": {
+          "measurements": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.3991749272867573,
+              "inputs": {
+                "gross_margin": 0.8079437627725157,
+                "operating_margin": 0.39645040660058173,
+                "net_margin": 0.3338449405998525,
+                "free_cash_flow_margin": 0.3316911022734018,
+                "period": "2021 FY"
+              },
+              "note": ""
+            }
+          ],
+          "scores": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.3991749272867573,
+              "score_0_1": 0.824867,
+              "score_0_100": 82.49,
+              "reference_count": 33,
+              "percentile_granularity_0_100": 3.12,
+              "component_coverage_0_1": 1.0,
+              "component_scores_0_1": {
+                "free_cash_flow_margin": 0.766667,
+                "operating_margin": 0.857143,
+                "net_margin": 0.84375,
+                "gross_margin": 0.923077
+              },
+              "note": ""
+            }
+          ]
+        },
+        "layer_3": {
+          "horizon_days": 365,
+          "opportunity_score_0_1": 0.824867,
+          "opportunity_score_0_100": 82.49,
+          "uncertainty_0_1": 0.25,
+          "coverage_0_1": 1.0,
+          "context_notes": [
+            "no market-regime input; view is stock-specific only"
+          ]
+        },
+        "layer_4": {
+          "candidate_rank": 3,
+          "candidate_count": 12,
+          "buy_score_0_100": 61.87,
+          "sell_score_0_100": 13.13,
+          "decision_support_label": "buy",
+          "rationale": "reference-normalized opportunity score 82% clears the 70% entry threshold plus a 10% switching-cost margin"
+        }
+      },
+      {
+        "symbol": "AVGO",
+        "layer_1": {
+          "snapshot": {
+            "profile": {
+              "symbol": "AVGO",
+              "name": "Broadcom Inc.",
+              "sector": "",
+              "industry": "",
+              "description": "",
+              "currency": "USD",
+              "exchange": ""
+            },
+            "market_price": null,
+            "market_price_basis": "",
+            "market_cap": null,
+            "enterprise_value": null,
+            "trailing_pe": null,
+            "forward_pe": null,
+            "price_to_sales": null,
+            "price_to_book": null,
+            "ev_to_ebitda": null,
+            "peg_ratio": null,
+            "dividend_yield": null,
+            "financials": {
+              "annual": [
+                {
+                  "period": "2022 FY",
+                  "fiscal_year": 2022,
+                  "revenue": 33203000000.0,
+                  "gross_profit": 22095000000.0,
+                  "operating_income": 14225000000.0,
+                  "net_income": 11495000000.0,
+                  "diluted_eps": 26.53,
+                  "free_cash_flow": 16312000000.0,
+                  "cash": 12416000000.0,
+                  "total_debt": 403000000.0,
+                  "shareholders_equity": 22709000000.0,
+                  "shares_outstanding": 417886140.0
+                },
+                {
+                  "period": "2021 FY",
+                  "fiscal_year": 2021,
+                  "revenue": 27450000000.0,
+                  "gross_profit": 16844000000.0,
+                  "operating_income": 8519000000.0,
+                  "net_income": 6736000000.0,
+                  "diluted_eps": 15.0,
+                  "free_cash_flow": 13321000000.0,
+                  "cash": 12163000000.0,
+                  "total_debt": 41499000000.0,
+                  "shareholders_equity": 24962000000.0,
+                  "shares_outstanding": 412873968.0
+                },
+                {
+                  "period": "2020 FY",
+                  "fiscal_year": 2020,
+                  "revenue": 23888000000.0,
+                  "gross_profit": 13516000000.0,
+                  "operating_income": 4014000000.0,
+                  "net_income": 2960000000.0,
+                  "diluted_eps": 6.33,
+                  "free_cash_flow": 11598000000.0,
+                  "cash": 7618000000.0,
+                  "total_debt": 41062000000.0,
+                  "shareholders_equity": 23874000000.0,
+                  "shares_outstanding": 406713118.0
+                },
+                {
+                  "period": "2019 FY",
+                  "fiscal_year": 2019,
+                  "revenue": 22597000000.0,
+                  "gross_profit": 12483000000.0,
+                  "operating_income": 3444000000.0,
+                  "net_income": 2724000000.0,
+                  "diluted_eps": 6.43,
+                  "free_cash_flow": 9265000000.0,
+                  "cash": 5055000000.0,
+                  "total_debt": 32798000000.0,
+                  "shareholders_equity": 24941000000.0,
+                  "shares_outstanding": 397792289.0
+                },
+                {
+                  "period": "2018 FY",
+                  "fiscal_year": 2018,
+                  "revenue": 20848000000.0,
+                  "gross_profit": 10733000000.0,
+                  "operating_income": 5135000000.0,
+                  "net_income": 12259000000.0,
+                  "diluted_eps": 28.44,
+                  "free_cash_flow": 8245000000.0,
+                  "cash": 4292000000.0,
+                  "total_debt": 17493000000.0,
+                  "shareholders_equity": 26657000000.0,
+                  "shares_outstanding": 407270901.0
+                }
+              ],
+              "quarterly": [
+                {
+                  "period": "2022 Q3",
+                  "fiscal_year": 2022,
+                  "revenue": 8464000000.0,
+                  "gross_profit": 5681000000.0,
+                  "operating_income": 3737000000.0,
+                  "net_income": 3074000000.0,
+                  "diluted_eps": 7.15,
+                  "free_cash_flow": 4308000000.0,
+                  "cash": 9977000000.0,
+                  "total_debt": 41227000000.0,
+                  "shareholders_equity": 20876000000.0,
+                  "shares_outstanding": 405001456.0
+                },
+                {
+                  "period": "2022 Q2",
+                  "fiscal_year": 2022,
+                  "revenue": 8103000000.0,
+                  "gross_profit": 5439000000.0,
+                  "operating_income": 3394000000.0,
+                  "net_income": 2590000000.0,
+                  "diluted_eps": 5.93,
+                  "free_cash_flow": 4158000000.0,
+                  "cash": 9005000000.0,
+                  "total_debt": 41227000000.0,
+                  "shareholders_equity": 20963000000.0,
+                  "shares_outstanding": 403817700.0
+                },
+                {
+                  "period": "2022 Q1",
+                  "fiscal_year": 2022,
+                  "revenue": 7706000000.0,
+                  "gross_profit": 5049000000.0,
+                  "operating_income": 3108000000.0,
+                  "net_income": 2472000000.0,
+                  "diluted_eps": 5.59,
+                  "free_cash_flow": 3385000000.0,
+                  "cash": 10219000000.0,
+                  "total_debt": 39505000000.0,
+                  "shareholders_equity": 22968000000.0,
+                  "shares_outstanding": 408281170.0
+                },
+                {
+                  "period": "2021 Q3",
+                  "fiscal_year": 2021,
+                  "revenue": 6778000000.0,
+                  "gross_profit": 4197000000.0,
+                  "operating_income": 2126000000.0,
+                  "net_income": 1876000000.0,
+                  "diluted_eps": 4.2,
+                  "free_cash_flow": 3426000000.0,
+                  "cash": 11105000000.0,
+                  "total_debt": 40457000000.0,
+                  "shareholders_equity": 24340000000.0,
+                  "shares_outstanding": 411616288.0
+                },
+                {
+                  "period": "2021 Q2",
+                  "fiscal_year": 2021,
+                  "revenue": 6610000000.0,
+                  "gross_profit": 4057000000.0,
+                  "operating_income": 1975000000.0,
+                  "net_income": 1493000000.0,
+                  "diluted_eps": 3.3,
+                  "free_cash_flow": 3443000000.0,
+                  "cash": 9518000000.0,
+                  "total_debt": 40160000000.0,
+                  "shareholders_equity": 23939000000.0,
+                  "shares_outstanding": 410260560.0
+                },
+                {
+                  "period": "2021 Q1",
+                  "fiscal_year": 2021,
+                  "revenue": 6655000000.0,
+                  "gross_profit": 3952000000.0,
+                  "operating_income": 1837000000.0,
+                  "net_income": 1378000000.0,
+                  "diluted_eps": 3.05,
+                  "free_cash_flow": 2999000000.0,
+                  "cash": 9552000000.0,
+                  "total_debt": 41932000000.0,
+                  "shareholders_equity": 23973000000.0,
+                  "shares_outstanding": 408302326.0
+                },
+                {
+                  "period": "2021 Q1",
+                  "fiscal_year": 2021,
+                  "revenue": 6467000000.0,
+                  "gross_profit": 3747000000.0,
+                  "operating_income": 1526000000.0,
+                  "net_income": 1324000000.0,
+                  "diluted_eps": 2.93,
+                  "free_cash_flow": null,
+                  "cash": 7618000000.0,
+                  "total_debt": 41062000000.0,
+                  "shareholders_equity": 23874000000.0,
+                  "shares_outstanding": 406713118.0
+                },
+                {
+                  "period": "2020 Q3",
+                  "fiscal_year": 2020,
+                  "revenue": 5821000000.0,
+                  "gross_profit": 3316000000.0,
+                  "operating_income": 1008000000.0,
+                  "net_income": 688000000.0,
+                  "diluted_eps": 1.45,
+                  "free_cash_flow": 3073000000.0,
+                  "cash": 8857000000.0,
+                  "total_debt": 44023000000.0,
+                  "shareholders_equity": 23557000000.0,
+                  "shares_outstanding": 404501331.0
+                }
+              ]
+            },
+            "prices": null,
+            "source_notes": [
+              "SEC EDGAR companyfacts API.",
+              "Point-in-time view: only facts filed on or before 2023-01-01 were used.",
+              "Quarterly cash-flow figures are derived by differencing consecutive year-to-date filings, because SEC 10-Q cash-flow statements are cumulative rather than discrete."
+            ],
+            "point_in_time_as_of": "2023-01-01"
+          },
+          "point_in_time_verified": true,
+          "collection_error": null
+        },
+        "layer_2": {
+          "measurements": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.4608258289913562,
+              "inputs": {
+                "gross_margin": 0.6654519169954523,
+                "operating_margin": 0.4284251423064181,
+                "net_margin": 0.3462036562961178,
+                "free_cash_flow_margin": 0.49128090835165494,
+                "period": "2022 FY"
+              },
+              "note": ""
+            }
+          ],
+          "scores": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.4608258289913562,
+              "score_0_1": 0.901777,
+              "score_0_100": 90.18,
+              "reference_count": 33,
+              "percentile_granularity_0_100": 3.12,
+              "component_coverage_0_1": 1.0,
+              "component_scores_0_1": {
+                "free_cash_flow_margin": 0.966667,
+                "operating_margin": 0.928571,
+                "net_margin": 0.875,
+                "gross_margin": 0.615385
+              },
+              "note": ""
+            }
+          ]
+        },
+        "layer_3": {
+          "horizon_days": 365,
+          "opportunity_score_0_1": 0.901777,
+          "opportunity_score_0_100": 90.18,
+          "uncertainty_0_1": 0.25,
+          "coverage_0_1": 1.0,
+          "context_notes": [
+            "no market-regime input; view is stock-specific only"
+          ]
+        },
+        "layer_4": {
+          "candidate_rank": 1,
+          "candidate_count": 12,
+          "buy_score_0_100": 67.63,
+          "sell_score_0_100": 7.37,
+          "decision_support_label": "buy",
+          "rationale": "reference-normalized opportunity score 90% clears the 70% entry threshold plus a 10% switching-cost margin"
+        }
+      },
+      {
+        "symbol": "PFE",
+        "layer_1": {
+          "snapshot": {
+            "profile": {
+              "symbol": "PFE",
+              "name": "Pfizer Inc.",
+              "sector": "",
+              "industry": "",
+              "description": "",
+              "currency": "USD",
+              "exchange": ""
+            },
+            "market_price": null,
+            "market_price_basis": "",
+            "market_cap": null,
+            "enterprise_value": null,
+            "trailing_pe": null,
+            "forward_pe": null,
+            "price_to_sales": null,
+            "price_to_book": null,
+            "ev_to_ebitda": null,
+            "peg_ratio": null,
+            "dividend_yield": null,
+            "financials": {
+              "annual": [
+                {
+                  "period": "2021 FY",
+                  "fiscal_year": 2021,
+                  "revenue": 81288000000.0,
+                  "gross_profit": 50467000000.0,
+                  "operating_income": null,
+                  "net_income": 21979000000.0,
+                  "diluted_eps": 3.85,
+                  "free_cash_flow": 29869000000.0,
+                  "cash": 1944000000.0,
+                  "total_debt": 38436000000.0,
+                  "shareholders_equity": 77201000000.0,
+                  "shares_outstanding": 5623346471.0
+                },
+                {
+                  "period": "2020 FY",
+                  "fiscal_year": 2020,
+                  "revenue": 41651000000.0,
+                  "gross_profit": 33167000000.0,
+                  "operating_income": null,
+                  "net_income": 9159000000.0,
+                  "diluted_eps": 1.63,
+                  "free_cash_flow": 12177000000.0,
+                  "cash": 1786000000.0,
+                  "total_debt": 39836000000.0,
+                  "shareholders_equity": 63238000000.0,
+                  "shares_outstanding": 5577629491.0
+                },
+                {
+                  "period": "2019 FY",
+                  "fiscal_year": 2019,
+                  "revenue": 40905000000.0,
+                  "gross_profit": 32851000000.0,
+                  "operating_income": null,
+                  "net_income": 16026000000.0,
+                  "diluted_eps": 2.82,
+                  "free_cash_flow": 10542000000.0,
+                  "cash": 1121000000.0,
+                  "total_debt": 52192000000.0,
+                  "shareholders_equity": 63143000000.0,
+                  "shares_outstanding": 5547639005.0
+                },
+                {
+                  "period": "2018 FY",
+                  "fiscal_year": 2018,
+                  "revenue": 40825000000.0,
+                  "gross_profit": 31838000000.0,
+                  "operating_income": null,
+                  "net_income": 11153000000.0,
+                  "diluted_eps": 1.87,
+                  "free_cash_flow": 13843000000.0,
+                  "cash": 1139000000.0,
+                  "total_debt": 41751000000.0,
+                  "shareholders_equity": 63407000000.0,
+                  "shares_outstanding": 5780474578.0
+                },
+                {
+                  "period": "2018 FY",
+                  "fiscal_year": 2018,
+                  "revenue": 52546000000.0,
+                  "gross_profit": 41318000000.0,
+                  "operating_income": null,
+                  "net_income": 21308000000.0,
+                  "diluted_eps": 3.52,
+                  "free_cash_flow": 14846000000.0,
+                  "cash": 1342000000.0,
+                  "total_debt": 43504000000.0,
+                  "shareholders_equity": 71308000000.0,
+                  "shares_outstanding": 5952864751.0
+                }
+              ],
+              "quarterly": [
+                {
+                  "period": "2022 Q3",
+                  "fiscal_year": 2022,
+                  "revenue": 22638000000.0,
+                  "gross_profit": 16575000000.0,
+                  "operating_income": null,
+                  "net_income": 8608000000.0,
+                  "diluted_eps": 1.51,
+                  "free_cash_flow": 5133000000.0,
+                  "cash": 1298000000.0,
+                  "total_debt": 36669000000.0,
+                  "shareholders_equity": 92631000000.0,
+                  "shares_outstanding": 5613314537.0
+                },
+                {
+                  "period": "2022 Q2",
+                  "fiscal_year": 2022,
+                  "revenue": 27742000000.0,
+                  "gross_profit": 19094000000.0,
+                  "operating_income": null,
+                  "net_income": 9906000000.0,
+                  "diluted_eps": 1.73,
+                  "free_cash_flow": 7419000000.0,
+                  "cash": 1780000000.0,
+                  "total_debt": 40284000000.0,
+                  "shareholders_equity": 87208000000.0,
+                  "shares_outstanding": 5612351809.0
+                },
+                {
+                  "period": "2022 Q1",
+                  "fiscal_year": 2022,
+                  "revenue": 25661000000.0,
+                  "gross_profit": 15677000000.0,
+                  "operating_income": null,
+                  "net_income": 7864000000.0,
+                  "diluted_eps": 1.37,
+                  "free_cash_flow": 5898000000.0,
+                  "cash": 2470000000.0,
+                  "total_debt": 36301000000.0,
+                  "shareholders_equity": 82424000000.0,
+                  "shares_outstanding": 5610895801.0
+                },
+                {
+                  "period": "2021 Q3",
+                  "fiscal_year": 2021,
+                  "revenue": 24035000000.0,
+                  "gross_profit": 14103000000.0,
+                  "operating_income": null,
+                  "net_income": 8146000000.0,
+                  "diluted_eps": 1.42,
+                  "free_cash_flow": 10211000000.0,
+                  "cash": 1966000000.0,
+                  "total_debt": 39879000000.0,
+                  "shareholders_equity": 75691000000.0,
+                  "shares_outstanding": 5612866598.0
+                },
+                {
+                  "period": "2021 Q2",
+                  "fiscal_year": 2021,
+                  "revenue": 18899000000.0,
+                  "gross_profit": 11903000000.0,
+                  "operating_income": null,
+                  "net_income": 5563000000.0,
+                  "diluted_eps": 0.98,
+                  "free_cash_flow": 10762000000.0,
+                  "cash": 2372000000.0,
+                  "total_debt": 39242000000.0,
+                  "shareholders_equity": 70042000000.0,
+                  "shares_outstanding": 5606688356.0
+                },
+                {
+                  "period": "2021 Q1",
+                  "fiscal_year": 2021,
+                  "revenue": 14516000000.0,
+                  "gross_profit": 10359000000.0,
+                  "operating_income": null,
+                  "net_income": 4877000000.0,
+                  "diluted_eps": 0.86,
+                  "free_cash_flow": 3984000000.0,
+                  "cash": 1768000000.0,
+                  "total_debt": 39699000000.0,
+                  "shareholders_equity": 68620000000.0,
+                  "shares_outstanding": 5597693867.0
+                },
+                {
+                  "period": "2020 Q3",
+                  "fiscal_year": 2020,
+                  "revenue": 10277000000.0,
+                  "gross_profit": 8270000000.0,
+                  "operating_income": null,
+                  "net_income": 1469000000.0,
+                  "diluted_eps": 0.26,
+                  "free_cash_flow": 1583000000.0,
+                  "cash": 1587000000.0,
+                  "total_debt": 63150000000.0,
+                  "shareholders_equity": 65259000000.0,
+                  "shares_outstanding": 5558396599.0
+                },
+                {
+                  "period": "2020 Q2",
+                  "fiscal_year": 2020,
+                  "revenue": 9864000000.0,
+                  "gross_profit": 8038000000.0,
+                  "operating_income": null,
+                  "net_income": 3489000000.0,
+                  "diluted_eps": 0.62,
+                  "free_cash_flow": 3098000000.0,
+                  "cash": 1801000000.0,
+                  "total_debt": 63626000000.0,
+                  "shareholders_equity": 64336000000.0,
+                  "shares_outstanding": 5556879807.0
+                }
+              ]
+            },
+            "prices": null,
+            "source_notes": [
+              "SEC EDGAR companyfacts API.",
+              "Point-in-time view: only facts filed on or before 2023-01-01 were used.",
+              "Quarterly cash-flow figures are derived by differencing consecutive year-to-date filings, because SEC 10-Q cash-flow statements are cumulative rather than discrete."
+            ],
+            "point_in_time_as_of": "2023-01-01"
+          },
+          "point_in_time_verified": true,
+          "collection_error": null
+        },
+        "layer_2": {
+          "measurements": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.37591385830978385,
+              "inputs": {
+                "gross_margin": 0.6208419446904833,
+                "operating_margin": null,
+                "net_margin": 0.27038431256766066,
+                "free_cash_flow_margin": 0.3674466095856707,
+                "period": "2021 FY"
+              },
+              "note": "missing operating_margin"
+            }
+          ],
+          "scores": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.37591385830978385,
+              "score_0_1": 0.674071,
+              "score_0_100": 67.41,
+              "reference_count": 33,
+              "percentile_granularity_0_100": 3.12,
+              "component_coverage_0_1": 0.7,
+              "component_scores_0_1": {
+                "free_cash_flow_margin": 0.866667,
+                "net_margin": 0.65625,
+                "gross_margin": 0.461538
+              },
+              "note": "scored on 70% of component weight and shrunk toward neutral; missing operating_margin"
+            }
+          ]
+        },
+        "layer_3": {
+          "horizon_days": 365,
+          "opportunity_score_0_1": 0.674071,
+          "opportunity_score_0_100": 67.41,
+          "uncertainty_0_1": 0.25,
+          "coverage_0_1": 1.0,
+          "context_notes": [
+            "no market-regime input; view is stock-specific only"
+          ]
+        },
+        "layer_4": {
+          "candidate_rank": 6,
+          "candidate_count": 12,
+          "buy_score_0_100": 50.56,
+          "sell_score_0_100": 24.44,
+          "decision_support_label": "no action",
+          "rationale": "opportunity score 67% is below the 70% entry threshold"
+        }
+      },
+      {
+        "symbol": "CVS",
+        "layer_1": {
+          "snapshot": {
+            "profile": {
+              "symbol": "CVS",
+              "name": "CVS HEALTH Corp",
+              "sector": "",
+              "industry": "",
+              "description": "",
+              "currency": "USD",
+              "exchange": ""
+            },
+            "market_price": null,
+            "market_price_basis": "",
+            "market_cap": null,
+            "enterprise_value": null,
+            "trailing_pe": null,
+            "forward_pe": null,
+            "price_to_sales": null,
+            "price_to_book": null,
+            "ev_to_ebitda": null,
+            "peg_ratio": null,
+            "dividend_yield": null,
+            "financials": {
+              "annual": [
+                {
+                  "period": "2021 FY",
+                  "fiscal_year": 2021,
+                  "revenue": 292111000000.0,
+                  "gross_profit": 116308000000.0,
+                  "operating_income": 13193000000.0,
+                  "net_income": 7910000000.0,
+                  "diluted_eps": 5.95,
+                  "free_cash_flow": 15745000000.0,
+                  "cash": 9408000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 75075000000.0,
+                  "shares_outstanding": 1312510426.0
+                },
+                {
+                  "period": "2020 FY",
+                  "fiscal_year": 2020,
+                  "revenue": 268706000000.0,
+                  "gross_profit": 104725000000.0,
+                  "operating_income": 13911000000.0,
+                  "net_income": 7179000000.0,
+                  "diluted_eps": 5.46,
+                  "free_cash_flow": 13428000000.0,
+                  "cash": 7854000000.0,
+                  "total_debt": 0.0,
+                  "shareholders_equity": 69389000000.0,
+                  "shares_outstanding": 1311354926.0
+                },
+                {
+                  "period": "2019 FY",
+                  "fiscal_year": 2019,
+                  "revenue": 256776000000.0,
+                  "gross_profit": 98057000000.0,
+                  "operating_income": 11987000000.0,
+                  "net_income": 6634000000.0,
+                  "diluted_eps": 5.08,
+                  "free_cash_flow": 10391000000.0,
+                  "cash": 5683000000.0,
+                  "total_debt": 68480000000.0,
+                  "shareholders_equity": 63864000000.0,
+                  "shares_outstanding": 1304159680.0
+                },
+                {
+                  "period": "2018 FY",
+                  "fiscal_year": 2018,
+                  "revenue": 193919000000.0,
+                  "gross_profit": 37472000000.0,
+                  "operating_income": 4021000000.0,
+                  "net_income": -594000000.0,
+                  "diluted_eps": -0.57,
+                  "free_cash_flow": 6828000000.0,
+                  "cash": 4059000000.0,
+                  "total_debt": 73429000000.0,
+                  "shareholders_equity": 58225000000.0,
+                  "shares_outstanding": 1297082165.0
+                },
+                {
+                  "period": "2017 FY",
+                  "fiscal_year": 2017,
+                  "revenue": 184765000000.0,
+                  "gross_profit": 28545000000.0,
+                  "operating_income": 9538000000.0,
+                  "net_income": 6622000000.0,
+                  "diluted_eps": 6.44,
+                  "free_cash_flow": 6089000000.0,
+                  "cash": 1696000000.0,
+                  "total_debt": 27002000000.0,
+                  "shareholders_equity": 37691000000.0,
+                  "shares_outstanding": 1014532157.0
+                }
+              ],
+              "quarterly": [
+                {
+                  "period": "2022 Q3",
+                  "fiscal_year": 2022,
+                  "revenue": 81159000000.0,
+                  "gross_profit": 30794000000.0,
+                  "operating_income": -3931000000.0,
+                  "net_income": -3416000000.0,
+                  "diluted_eps": -2.6,
+                  "free_cash_flow": 8543000000.0,
+                  "cash": 17197000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 70683000000.0,
+                  "shares_outstanding": 1313966912.0
+                },
+                {
+                  "period": "2022 Q2",
+                  "fiscal_year": 2022,
+                  "revenue": 80636000000.0,
+                  "gross_profit": 31346000000.0,
+                  "operating_income": 4569000000.0,
+                  "net_income": 2951000000.0,
+                  "diluted_eps": 2.23,
+                  "free_cash_flow": 5035000000.0,
+                  "cash": 12116000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 75184000000.0,
+                  "shares_outstanding": 1312828807.0
+                },
+                {
+                  "period": "2022 Q1",
+                  "fiscal_year": 2022,
+                  "revenue": 76826000000.0,
+                  "gross_profit": 31317000000.0,
+                  "operating_income": 3490000000.0,
+                  "net_income": 2312000000.0,
+                  "diluted_eps": 1.74,
+                  "free_cash_flow": 2512000000.0,
+                  "cash": 8442000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 73830000000.0,
+                  "shares_outstanding": 1311309074.0
+                },
+                {
+                  "period": "2021 Q3",
+                  "fiscal_year": 2021,
+                  "revenue": 73794000000.0,
+                  "gross_profit": 28783000000.0,
+                  "operating_income": 3061000000.0,
+                  "net_income": 1598000000.0,
+                  "diluted_eps": 1.2,
+                  "free_cash_flow": 4913000000.0,
+                  "cash": 9826000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 74308000000.0,
+                  "shares_outstanding": 1320058657.0
+                },
+                {
+                  "period": "2021 Q2",
+                  "fiscal_year": 2021,
+                  "revenue": 72616000000.0,
+                  "gross_profit": 29096000000.0,
+                  "operating_income": 4326000000.0,
+                  "net_income": 2783000000.0,
+                  "diluted_eps": 2.1,
+                  "free_cash_flow": 5361000000.0,
+                  "cash": 7119000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 73244000000.0,
+                  "shares_outstanding": 1319574744.0
+                },
+                {
+                  "period": "2021 Q1",
+                  "fiscal_year": 2021,
+                  "revenue": 69097000000.0,
+                  "gross_profit": 28203000000.0,
+                  "operating_income": 3577000000.0,
+                  "net_income": 2223000000.0,
+                  "diluted_eps": 1.68,
+                  "free_cash_flow": 2063000000.0,
+                  "cash": 5598000000.0,
+                  "total_debt": 252000000.0,
+                  "shareholders_equity": 70850000000.0,
+                  "shares_outstanding": 1316567871.0
+                },
+                {
+                  "period": "2020 Q3",
+                  "fiscal_year": 2020,
+                  "revenue": 67056000000.0,
+                  "gross_profit": 26116000000.0,
+                  "operating_income": 3249000000.0,
+                  "net_income": 1224000000.0,
+                  "diluted_eps": 0.93,
+                  "free_cash_flow": 1340000000.0,
+                  "cash": 9256000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 68807000000.0,
+                  "shares_outstanding": 1308913498.0
+                },
+                {
+                  "period": "2020 Q2",
+                  "fiscal_year": 2020,
+                  "revenue": 65341000000.0,
+                  "gross_profit": 25099000000.0,
+                  "operating_income": 4680000000.0,
+                  "net_income": 2975000000.0,
+                  "diluted_eps": 2.26,
+                  "free_cash_flow": 6671000000.0,
+                  "cash": 14869000000.0,
+                  "total_debt": 71673000000.0,
+                  "shareholders_equity": 68022000000.0,
+                  "shares_outstanding": 1308703450.0
+                }
+              ]
+            },
+            "prices": null,
+            "source_notes": [
+              "SEC EDGAR companyfacts API.",
+              "Point-in-time view: only facts filed on or before 2023-01-01 were used.",
+              "Quarterly cash-flow figures are derived by differencing consecutive year-to-date filings, because SEC 10-Q cash-flow statements are cumulative rather than discrete."
+            ],
+            "point_in_time_as_of": "2023-01-01"
+          },
+          "point_in_time_verified": true,
+          "collection_error": null
+        },
+        "layer_2": {
+          "measurements": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.08034171941487997,
+              "inputs": {
+                "gross_margin": 0.3981637117397154,
+                "operating_margin": 0.04516433821389814,
+                "net_margin": 0.027078747462437224,
+                "free_cash_flow_margin": 0.053900743210628835,
+                "period": "2021 FY"
+              },
+              "note": ""
+            }
+          ],
+          "scores": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.08034171941487997,
+              "score_0_1": 0.218814,
+              "score_0_100": 21.88,
+              "reference_count": 33,
+              "percentile_granularity_0_100": 3.12,
+              "component_coverage_0_1": 1.0,
+              "component_scores_0_1": {
+                "free_cash_flow_margin": 0.233333,
+                "operating_margin": 0.25,
+                "net_margin": 0.15625,
+                "gross_margin": 0.192308
+              },
+              "note": ""
+            }
+          ]
+        },
+        "layer_3": {
+          "horizon_days": 365,
+          "opportunity_score_0_1": 0.218814,
+          "opportunity_score_0_100": 21.88,
+          "uncertainty_0_1": 0.25,
+          "coverage_0_1": 1.0,
+          "context_notes": [
+            "no market-regime input; view is stock-specific only"
+          ]
+        },
+        "layer_4": {
+          "candidate_rank": 10,
+          "candidate_count": 12,
+          "buy_score_0_100": 16.41,
+          "sell_score_0_100": 58.59,
+          "decision_support_label": "no action",
+          "rationale": "opportunity score 22% is below the 70% entry threshold"
+        }
+      },
+      {
+        "symbol": "PYPL",
+        "layer_1": {
+          "snapshot": {
+            "profile": {
+              "symbol": "PYPL",
+              "name": "PayPal Holdings, Inc.",
+              "sector": "",
+              "industry": "",
+              "description": "",
+              "currency": "USD",
+              "exchange": ""
+            },
+            "market_price": null,
+            "market_price_basis": "",
+            "market_cap": null,
+            "enterprise_value": null,
+            "trailing_pe": null,
+            "forward_pe": null,
+            "price_to_sales": null,
+            "price_to_book": null,
+            "ev_to_ebitda": null,
+            "peg_ratio": null,
+            "dividend_yield": null,
+            "financials": {
+              "annual": [
+                {
+                  "period": "2021 FY",
+                  "fiscal_year": 2021,
+                  "revenue": 25371000000.0,
+                  "gross_profit": null,
+                  "operating_income": 4262000000.0,
+                  "net_income": 4169000000.0,
+                  "diluted_eps": 3.52,
+                  "free_cash_flow": 5432000000.0,
+                  "cash": 5197000000.0,
+                  "total_debt": 8049000000.0,
+                  "shareholders_equity": 21727000000.0,
+                  "shares_outstanding": 1165004913.0
+                },
+                {
+                  "period": "2020 FY",
+                  "fiscal_year": 2020,
+                  "revenue": 21454000000.0,
+                  "gross_profit": null,
+                  "operating_income": 3289000000.0,
+                  "net_income": 4202000000.0,
+                  "diluted_eps": 3.54,
+                  "free_cash_flow": 4988000000.0,
+                  "cash": 4794000000.0,
+                  "total_debt": 8939000000.0,
+                  "shareholders_equity": 20019000000.0,
+                  "shares_outstanding": 1171175760.0
+                },
+                {
+                  "period": "2019 FY",
+                  "fiscal_year": 2019,
+                  "revenue": 17772000000.0,
+                  "gross_profit": null,
+                  "operating_income": 2719000000.0,
+                  "net_income": 2459000000.0,
+                  "diluted_eps": 2.07,
+                  "free_cash_flow": 3367000000.0,
+                  "cash": 7349000000.0,
+                  "total_debt": 4965000000.0,
+                  "shareholders_equity": 16885000000.0,
+                  "shares_outstanding": 1172955485.0
+                },
+                {
+                  "period": "2018 FY",
+                  "fiscal_year": 2018,
+                  "revenue": 15451000000.0,
+                  "gross_profit": null,
+                  "operating_income": 2194000000.0,
+                  "net_income": 2057000000.0,
+                  "diluted_eps": 1.71,
+                  "free_cash_flow": 4657000000.0,
+                  "cash": 7575000000.0,
+                  "total_debt": 0.0,
+                  "shareholders_equity": 15386000000.0,
+                  "shares_outstanding": 1173209367.0
+                },
+                {
+                  "period": "2017 FY",
+                  "fiscal_year": 2017,
+                  "revenue": 13094000000.0,
+                  "gross_profit": null,
+                  "operating_income": 2127000000.0,
+                  "net_income": 1795000000.0,
+                  "diluted_eps": 1.47,
+                  "free_cash_flow": 1864000000.0,
+                  "cash": 2883000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 15994000000.0,
+                  "shares_outstanding": 1200160405.0
+                }
+              ],
+              "quarterly": [
+                {
+                  "period": "2022 Q3",
+                  "fiscal_year": 2022,
+                  "revenue": 6846000000.0,
+                  "gross_profit": null,
+                  "operating_income": 1118000000.0,
+                  "net_income": 1330000000.0,
+                  "diluted_eps": 1.15,
+                  "free_cash_flow": 1766000000.0,
+                  "cash": 6659000000.0,
+                  "total_debt": 10241000000.0,
+                  "shareholders_equity": 20264000000.0,
+                  "shares_outstanding": 1140027732.0
+                },
+                {
+                  "period": "2022 Q2",
+                  "fiscal_year": 2022,
+                  "revenue": 6806000000.0,
+                  "gross_profit": null,
+                  "operating_income": 764000000.0,
+                  "net_income": -341000000.0,
+                  "diluted_eps": -0.29,
+                  "free_cash_flow": 1291000000.0,
+                  "cash": 4583000000.0,
+                  "total_debt": 10198000000.0,
+                  "shareholders_equity": 19767000000.0,
+                  "shares_outstanding": 1156475874.0
+                },
+                {
+                  "period": "2022 Q1",
+                  "fiscal_year": 2022,
+                  "revenue": 6483000000.0,
+                  "gross_profit": null,
+                  "operating_income": 711000000.0,
+                  "net_income": 509000000.0,
+                  "diluted_eps": 0.43,
+                  "free_cash_flow": 1051000000.0,
+                  "cash": 4861000000.0,
+                  "total_debt": 8222000000.0,
+                  "shareholders_equity": 20603000000.0,
+                  "shares_outstanding": 1158039929.0
+                },
+                {
+                  "period": "2021 Q3",
+                  "fiscal_year": 2021,
+                  "revenue": 6182000000.0,
+                  "gross_profit": null,
+                  "operating_income": 1043000000.0,
+                  "net_income": 1087000000.0,
+                  "diluted_eps": 0.92,
+                  "free_cash_flow": 1286000000.0,
+                  "cash": 7782000000.0,
+                  "total_debt": 7949000000.0,
+                  "shareholders_equity": 22090000000.0,
+                  "shares_outstanding": 1174930172.0
+                },
+                {
+                  "period": "2021 Q2",
+                  "fiscal_year": 2021,
+                  "revenue": 6238000000.0,
+                  "gross_profit": null,
+                  "operating_income": 1127000000.0,
+                  "net_income": 1184000000.0,
+                  "diluted_eps": 1.0,
+                  "free_cash_flow": 1059000000.0,
+                  "cash": 5745000000.0,
+                  "total_debt": 8945000000.0,
+                  "shareholders_equity": 20905000000.0,
+                  "shares_outstanding": 1175032150.0
+                },
+                {
+                  "period": "2021 Q1",
+                  "fiscal_year": 2021,
+                  "revenue": 6033000000.0,
+                  "gross_profit": null,
+                  "operating_income": 1042000000.0,
+                  "net_income": 1097000000.0,
+                  "diluted_eps": 0.92,
+                  "free_cash_flow": 1537000000.0,
+                  "cash": 5717000000.0,
+                  "total_debt": 8942000000.0,
+                  "shareholders_equity": 19441000000.0,
+                  "shares_outstanding": 1174728054.0
+                },
+                {
+                  "period": "2020 Q4",
+                  "fiscal_year": 2020,
+                  "revenue": 6116000000.0,
+                  "gross_profit": null,
+                  "operating_income": 963000000.0,
+                  "net_income": 1567000000.0,
+                  "diluted_eps": 1.32,
+                  "free_cash_flow": 1121000000.0,
+                  "cash": 4794000000.0,
+                  "total_debt": 8939000000.0,
+                  "shareholders_equity": 20019000000.0,
+                  "shares_outstanding": 1171175760.0
+                },
+                {
+                  "period": "2020 Q3",
+                  "fiscal_year": 2020,
+                  "revenue": 5459000000.0,
+                  "gross_profit": null,
+                  "operating_income": 977000000.0,
+                  "net_income": 1021000000.0,
+                  "diluted_eps": 0.86,
+                  "free_cash_flow": 1073000000.0,
+                  "cash": 6112000000.0,
+                  "total_debt": 8937000000.0,
+                  "shareholders_equity": 18483000000.0,
+                  "shares_outstanding": 1171691809.0
+                }
+              ]
+            },
+            "prices": null,
+            "source_notes": [
+              "SEC EDGAR companyfacts API.",
+              "Point-in-time view: only facts filed on or before 2023-01-01 were used.",
+              "Quarterly cash-flow figures are derived by differencing consecutive year-to-date filings, because SEC 10-Q cash-flow statements are cumulative rather than discrete."
+            ],
+            "point_in_time_as_of": "2023-01-01"
+          },
+          "point_in_time_verified": true,
+          "collection_error": null
+        },
+        "layer_2": {
+          "measurements": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.18766833523839552,
+              "inputs": {
+                "gross_margin": null,
+                "operating_margin": 0.16798707185369122,
+                "net_margin": 0.1643214693941902,
+                "free_cash_flow_margin": 0.21410271569902645,
+                "period": "2021 FY"
+              },
+              "note": "missing gross_margin"
+            }
+          ],
+          "scores": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.18766833523839552,
+              "score_0_1": 0.473155,
+              "score_0_100": 47.32,
+              "reference_count": 33,
+              "percentile_granularity_0_100": 3.12,
+              "component_coverage_0_1": 0.9,
+              "component_scores_0_1": {
+                "free_cash_flow_margin": 0.533333,
+                "operating_margin": 0.428571,
+                "net_margin": 0.40625
+              },
+              "note": "scored on 90% of component weight and shrunk toward neutral; missing gross_margin"
+            }
+          ]
+        },
+        "layer_3": {
+          "horizon_days": 365,
+          "opportunity_score_0_1": 0.473155,
+          "opportunity_score_0_100": 47.32,
+          "uncertainty_0_1": 0.25,
+          "coverage_0_1": 1.0,
+          "context_notes": [
+            "no market-regime input; view is stock-specific only"
+          ]
+        },
+        "layer_4": {
+          "candidate_rank": 8,
+          "candidate_count": 12,
+          "buy_score_0_100": 35.49,
+          "sell_score_0_100": 39.51,
+          "decision_support_label": "no action",
+          "rationale": "opportunity score 47% is below the 70% entry threshold"
+        }
+      },
+      {
+        "symbol": "TGT",
+        "layer_1": {
+          "snapshot": {
+            "profile": {
+              "symbol": "TGT",
+              "name": "TARGET CORPORATION",
+              "sector": "",
+              "industry": "",
+              "description": "",
+              "currency": "USD",
+              "exchange": ""
+            },
+            "market_price": null,
+            "market_price_basis": "",
+            "market_cap": null,
+            "enterprise_value": null,
+            "trailing_pe": null,
+            "forward_pe": null,
+            "price_to_sales": null,
+            "price_to_book": null,
+            "ev_to_ebitda": null,
+            "peg_ratio": null,
+            "dividend_yield": null,
+            "financials": {
+              "annual": [
+                {
+                  "period": "2021 FY",
+                  "fiscal_year": 2021,
+                  "revenue": 106005000000.0,
+                  "gross_profit": 31042000000.0,
+                  "operating_income": 8946000000.0,
+                  "net_income": null,
+                  "diluted_eps": 14.1,
+                  "free_cash_flow": 5081000000.0,
+                  "cash": 5911000000.0,
+                  "total_debt": 11568000000.0,
+                  "shareholders_equity": 12827000000.0,
+                  "shares_outstanding": 462418075.0
+                },
+                {
+                  "period": "2020 FY",
+                  "fiscal_year": 2020,
+                  "revenue": 93561000000.0,
+                  "gross_profit": 27384000000.0,
+                  "operating_income": 6539000000.0,
+                  "net_income": null,
+                  "diluted_eps": 8.64,
+                  "free_cash_flow": 7876000000.0,
+                  "cash": 8511000000.0,
+                  "total_debt": 10643000000.0,
+                  "shareholders_equity": 14440000000.0,
+                  "shares_outstanding": 498616180.0
+                },
+                {
+                  "period": "2019 FY",
+                  "fiscal_year": 2019,
+                  "revenue": 78112000000.0,
+                  "gross_profit": 23248000000.0,
+                  "operating_income": 4658000000.0,
+                  "net_income": null,
+                  "diluted_eps": 6.36,
+                  "free_cash_flow": 4090000000.0,
+                  "cash": 2577000000.0,
+                  "total_debt": 161000000.0,
+                  "shareholders_equity": 11833000000.0,
+                  "shares_outstanding": 500961951.0
+                },
+                {
+                  "period": "2018 FY",
+                  "fiscal_year": 2018,
+                  "revenue": 75356000000.0,
+                  "gross_profit": 22057000000.0,
+                  "operating_income": 4110000000.0,
+                  "net_income": null,
+                  "diluted_eps": 5.51,
+                  "free_cash_flow": 2457000000.0,
+                  "cash": 1556000000.0,
+                  "total_debt": 1052000000.0,
+                  "shareholders_equity": 11297000000.0,
+                  "shares_outstanding": 516333213.0
+                },
+                {
+                  "period": "2017 FY",
+                  "fiscal_year": 2017,
+                  "revenue": 72714000000.0,
+                  "gross_profit": 20754000000.0,
+                  "operating_income": 4224000000.0,
+                  "net_income": null,
+                  "diluted_eps": 5.29,
+                  "free_cash_flow": 4402000000.0,
+                  "cash": 2643000000.0,
+                  "total_debt": 270000000.0,
+                  "shareholders_equity": 11651000000.0,
+                  "shares_outstanding": 538796010.0
+                }
+              ],
+              "quarterly": [
+                {
+                  "period": "2023 Q3",
+                  "fiscal_year": 2023,
+                  "revenue": 26518000000.0,
+                  "gross_profit": 6838000000.0,
+                  "operating_income": 1022000000.0,
+                  "net_income": 712000000.0,
+                  "diluted_eps": 1.54,
+                  "free_cash_flow": null,
+                  "cash": 954000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 11019000000.0,
+                  "shares_outstanding": 460310088.0
+                },
+                {
+                  "period": "2022 Q2",
+                  "fiscal_year": 2022,
+                  "revenue": 26037000000.0,
+                  "gross_profit": null,
+                  "operating_income": 321000000.0,
+                  "net_income": 183000000.0,
+                  "diluted_eps": 0.39,
+                  "free_cash_flow": -224000000.0,
+                  "cash": 1117000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 10592000000.0,
+                  "shares_outstanding": 460262630.0
+                },
+                {
+                  "period": "2022 Q1",
+                  "fiscal_year": 2022,
+                  "revenue": 25170000000.0,
+                  "gross_profit": null,
+                  "operating_income": 1346000000.0,
+                  "net_income": 1009000000.0,
+                  "diluted_eps": 2.16,
+                  "free_cash_flow": -2346000000.0,
+                  "cash": 1112000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 10774000000.0,
+                  "shares_outstanding": 463696413.0
+                },
+                {
+                  "period": "2021 Q3",
+                  "fiscal_year": 2021,
+                  "revenue": 25652000000.0,
+                  "gross_profit": 7446000000.0,
+                  "operating_income": 2010000000.0,
+                  "net_income": 1488000000.0,
+                  "diluted_eps": 3.04,
+                  "free_cash_flow": 1030000000.0,
+                  "cash": 5753000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 13803000000.0,
+                  "shares_outstanding": 479123918.0
+                },
+                {
+                  "period": "2021 Q2",
+                  "fiscal_year": 2021,
+                  "revenue": 25160000000.0,
+                  "gross_profit": null,
+                  "operating_income": 2467000000.0,
+                  "net_income": 1817000000.0,
+                  "diluted_eps": 3.65,
+                  "free_cash_flow": 1485000000.0,
+                  "cash": 7368000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 14860000000.0,
+                  "shares_outstanding": 488039053.0
+                },
+                {
+                  "period": "2021 Q1",
+                  "fiscal_year": 2021,
+                  "revenue": 24197000000.0,
+                  "gross_profit": null,
+                  "operating_income": 2374000000.0,
+                  "net_income": 2097000000.0,
+                  "diluted_eps": 4.17,
+                  "free_cash_flow": 599000000.0,
+                  "cash": 7816000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 14959000000.0,
+                  "shares_outstanding": 494723834.0
+                },
+                {
+                  "period": "2020 Q3",
+                  "fiscal_year": 2020,
+                  "revenue": 22632000000.0,
+                  "gross_profit": null,
+                  "operating_income": 1935000000.0,
+                  "net_income": 1014000000.0,
+                  "diluted_eps": 2.01,
+                  "free_cash_flow": 1333000000.0,
+                  "cash": 5996000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 13319000000.0,
+                  "shares_outstanding": 500773141.0
+                },
+                {
+                  "period": "2020 Q2",
+                  "fiscal_year": 2020,
+                  "revenue": 22975000000.0,
+                  "gross_profit": null,
+                  "operating_income": 2300000000.0,
+                  "net_income": 1690000000.0,
+                  "diluted_eps": 3.35,
+                  "free_cash_flow": 3169000000.0,
+                  "cash": 7284000000.0,
+                  "total_debt": null,
+                  "shareholders_equity": 12578000000.0,
+                  "shares_outstanding": 500617844.0
+                }
+              ]
+            },
+            "prices": null,
+            "source_notes": [
+              "SEC EDGAR companyfacts API.",
+              "Point-in-time view: only facts filed on or before 2023-01-01 were used.",
+              "Quarterly cash-flow figures are derived by differencing consecutive year-to-date filings, because SEC 10-Q cash-flow statements are cumulative rather than discrete."
+            ],
+            "point_in_time_as_of": "2023-01-01"
+          },
+          "point_in_time_verified": true,
+          "collection_error": null
+        },
+        "layer_2": {
+          "measurements": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.09221734823829064,
+              "inputs": {
+                "gross_margin": 0.29283524362058394,
+                "operating_margin": 0.08439224564879015,
+                "net_margin": null,
+                "free_cash_flow_margin": 0.047931701334842695,
+                "period": "2021 FY"
+              },
+              "note": "missing net_margin"
+            }
+          ],
+          "scores": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.09221734823829064,
+              "score_0_1": 0.298681,
+              "score_0_100": 29.87,
+              "reference_count": 33,
+              "percentile_granularity_0_100": 3.12,
+              "component_coverage_0_1": 0.8,
+              "component_scores_0_1": {
+                "free_cash_flow_margin": 0.2,
+                "operating_margin": 0.357143,
+                "gross_margin": 0.115385
+              },
+              "note": "scored on 80% of component weight and shrunk toward neutral; missing net_margin"
+            }
+          ]
+        },
+        "layer_3": {
+          "horizon_days": 365,
+          "opportunity_score_0_1": 0.298681,
+          "opportunity_score_0_100": 29.87,
+          "uncertainty_0_1": 0.25,
+          "coverage_0_1": 1.0,
+          "context_notes": [
+            "no market-regime input; view is stock-specific only"
+          ]
+        },
+        "layer_4": {
+          "candidate_rank": 9,
+          "candidate_count": 12,
+          "buy_score_0_100": 22.4,
+          "sell_score_0_100": 52.6,
+          "decision_support_label": "no action",
+          "rationale": "opportunity score 30% is below the 70% entry threshold"
+        }
+      },
+      {
+        "symbol": "WMT",
+        "layer_1": {
+          "snapshot": {
+            "profile": {
+              "symbol": "WMT",
+              "name": "WALMART INC.",
+              "sector": "",
+              "industry": "",
+              "description": "",
+              "currency": "USD",
+              "exchange": ""
+            },
+            "market_price": null,
+            "market_price_basis": "",
+            "market_cap": null,
+            "enterprise_value": null,
+            "trailing_pe": null,
+            "forward_pe": null,
+            "price_to_sales": null,
+            "price_to_book": null,
+            "ev_to_ebitda": null,
+            "peg_ratio": null,
+            "dividend_yield": null,
+            "financials": {
+              "annual": [
+                {
+                  "period": "2022 FY",
+                  "fiscal_year": 2022,
+                  "revenue": 567762000000.0,
+                  "gross_profit": 138762000000.0,
+                  "operating_income": 25942000000.0,
+                  "net_income": 13673000000.0,
+                  "diluted_eps": 4.87,
+                  "free_cash_flow": 11075000000.0,
+                  "cash": 14760000000.0,
+                  "total_debt": 38077000000.0,
+                  "shareholders_equity": 83253000000.0,
+                  "shares_outstanding": 2751779629.0
+                },
+                {
+                  "period": "2021 FY",
+                  "fiscal_year": 2021,
+                  "revenue": 555233000000.0,
+                  "gross_profit": 134918000000.0,
+                  "operating_income": 22548000000.0,
+                  "net_income": 13510000000.0,
+                  "diluted_eps": 4.75,
+                  "free_cash_flow": 25810000000.0,
+                  "cash": 17741000000.0,
+                  "total_debt": 44533000000.0,
+                  "shareholders_equity": 80925000000.0,
+                  "shares_outstanding": 2817071695.0
+                },
+                {
+                  "period": "2020 FY",
+                  "fiscal_year": 2020,
+                  "revenue": 519926000000.0,
+                  "gross_profit": 125321000000.0,
+                  "operating_income": 20568000000.0,
+                  "net_income": 14881000000.0,
+                  "diluted_eps": 5.19,
+                  "free_cash_flow": 14550000000.0,
+                  "cash": 9465000000.0,
+                  "total_debt": 49651000000.0,
+                  "shareholders_equity": 74669000000.0,
+                  "shares_outstanding": 2832277220.0
+                },
+                {
+                  "period": "2019 FY",
+                  "fiscal_year": 2019,
+                  "revenue": 510329000000.0,
+                  "gross_profit": 125028000000.0,
+                  "operating_income": 21957000000.0,
+                  "net_income": 6670000000.0,
+                  "diluted_eps": 2.26,
+                  "free_cash_flow": 17409000000.0,
+                  "cash": 7722000000.0,
+                  "total_debt": 50621000000.0,
+                  "shareholders_equity": 72496000000.0,
+                  "shares_outstanding": 2869684230.0
+                },
+                {
+                  "period": "2018 FY",
+                  "fiscal_year": 2018,
+                  "revenue": 495761000000.0,
+                  "gross_profit": 122365000000.0,
+                  "operating_income": 20437000000.0,
+                  "net_income": 9862000000.0,
+                  "diluted_eps": 3.28,
+                  "free_cash_flow": 18286000000.0,
+                  "cash": 6756000000.0,
+                  "total_debt": 39040000000.0,
+                  "shareholders_equity": 77869000000.0,
+                  "shares_outstanding": 2950696818.0
+                }
+              ],
+              "quarterly": [
+                {
+                  "period": "2023 Q3",
+                  "fiscal_year": 2023,
+                  "revenue": 151469000000.0,
+                  "gross_profit": 35856000000.0,
+                  "operating_income": 2695000000.0,
+                  "net_income": -1798000000.0,
+                  "diluted_eps": -0.66,
+                  "free_cash_flow": 1889000000.0,
+                  "cash": 11587000000.0,
+                  "total_debt": 46204000000.0,
+                  "shareholders_equity": 72253000000.0,
+                  "shares_outstanding": 2696800054.0
+                },
+                {
+                  "period": "2023 Q2",
+                  "fiscal_year": 2023,
+                  "revenue": 151381000000.0,
+                  "gross_profit": 35543000000.0,
+                  "operating_income": 6854000000.0,
+                  "net_income": 5149000000.0,
+                  "diluted_eps": 1.88,
+                  "free_cash_flow": 9045000000.0,
+                  "cash": 13923000000.0,
+                  "total_debt": 45751000000.0,
+                  "shareholders_equity": 77569000000.0,
+                  "shares_outstanding": 2714237937.0
+                },
+                {
+                  "period": "2023 Q1",
+                  "fiscal_year": 2023,
+                  "revenue": 140288000000.0,
+                  "gross_profit": 33441000000.0,
+                  "operating_income": 5318000000.0,
+                  "net_income": 2054000000.0,
+                  "diluted_eps": 0.74,
+                  "free_cash_flow": -7297000000.0,
+                  "cash": 11817000000.0,
+                  "total_debt": 47186000000.0,
+                  "shareholders_equity": 76896000000.0,
+                  "shares_outstanding": 2741150050.0
+                },
+                {
+                  "period": "2022 Q3",
+                  "fiscal_year": 2022,
+                  "revenue": 139207000000.0,
+                  "gross_profit": 34184000000.0,
+                  "operating_income": 5792000000.0,
+                  "net_income": 3105000000.0,
+                  "diluted_eps": 1.11,
+                  "free_cash_flow": 299000000.0,
+                  "cash": 16111000000.0,
+                  "total_debt": 38447000000.0,
+                  "shareholders_equity": 82274000000.0,
+                  "shares_outstanding": 2773878458.0
+                },
+                {
+                  "period": "2022 Q2",
+                  "fiscal_year": 2022,
+                  "revenue": 139871000000.0,
+                  "gross_profit": 34688000000.0,
+                  "operating_income": 7354000000.0,
+                  "net_income": 4276000000.0,
+                  "diluted_eps": 1.52,
+                  "free_cash_flow": 6760000000.0,
+                  "cash": 22831000000.0,
+                  "total_debt": 41869000000.0,
+                  "shareholders_equity": 80529000000.0,
+                  "shares_outstanding": 2788497816.0
+                },
+                {
+                  "period": "2022 Q1",
+                  "fiscal_year": 2022,
+                  "revenue": 137159000000.0,
+                  "gross_profit": 33887000000.0,
+                  "operating_income": 6909000000.0,
+                  "net_income": 2730000000.0,
+                  "diluted_eps": 0.97,
+                  "free_cash_flow": 644000000.0,
+                  "cash": 22846000000.0,
+                  "total_debt": 44135000000.0,
+                  "shareholders_equity": 78335000000.0,
+                  "shares_outstanding": 2802145927.0
+                },
+                {
+                  "period": "2021 Q3",
+                  "fiscal_year": 2021,
+                  "revenue": 133752000000.0,
+                  "gross_profit": 33413000000.0,
+                  "operating_income": 5778000000.0,
+                  "net_income": 5135000000.0,
+                  "diluted_eps": 1.8,
+                  "free_cash_flow": 1055000000.0,
+                  "cash": 14325000000.0,
+                  "total_debt": 45447000000.0,
+                  "shareholders_equity": 81431000000.0,
+                  "shares_outstanding": 2829285926.0
+                },
+                {
+                  "period": "2021 Q2",
+                  "fiscal_year": 2021,
+                  "revenue": 136824000000.0,
+                  "gross_profit": 34135000000.0,
+                  "operating_income": 6059000000.0,
+                  "net_income": 6476000000.0,
+                  "diluted_eps": 2.27,
+                  "free_cash_flow": 10122000000.0,
+                  "cash": 16906000000.0,
+                  "total_debt": 46869000000.0,
+                  "shareholders_equity": 75310000000.0,
+                  "shares_outstanding": 2833752938.0
+                }
+              ]
+            },
+            "prices": null,
+            "source_notes": [
+              "SEC EDGAR companyfacts API.",
+              "Point-in-time view: only facts filed on or before 2023-01-01 were used.",
+              "Quarterly cash-flow figures are derived by differencing consecutive year-to-date filings, because SEC 10-Q cash-flow statements are cumulative rather than discrete."
+            ],
+            "point_in_time_as_of": "2023-01-01"
+          },
+          "point_in_time_verified": true,
+          "collection_error": null
+        },
+        "layer_2": {
+          "measurements": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.05076669449522864,
+              "inputs": {
+                "gross_margin": 0.24440170353070476,
+                "operating_margin": 0.04569168066901272,
+                "net_margin": 0.024082273910547024,
+                "free_cash_flow_margin": 0.019506412898362344,
+                "period": "2022 FY"
+              },
+              "note": ""
+            }
+          ],
+          "scores": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.05076669449522864,
+              "score_0_1": 0.162871,
+              "score_0_100": 16.29,
+              "reference_count": 33,
+              "percentile_granularity_0_100": 3.12,
+              "component_coverage_0_1": 1.0,
+              "component_scores_0_1": {
+                "free_cash_flow_margin": 0.1,
+                "operating_margin": 0.321429,
+                "net_margin": 0.09375,
+                "gross_margin": 0.076923
+              },
+              "note": ""
+            }
+          ]
+        },
+        "layer_3": {
+          "horizon_days": 365,
+          "opportunity_score_0_1": 0.162871,
+          "opportunity_score_0_100": 16.29,
+          "uncertainty_0_1": 0.25,
+          "coverage_0_1": 1.0,
+          "context_notes": [
+            "no market-regime input; view is stock-specific only"
+          ]
+        },
+        "layer_4": {
+          "candidate_rank": 11,
+          "candidate_count": 12,
+          "buy_score_0_100": 12.22,
+          "sell_score_0_100": 62.78,
+          "decision_support_label": "no action",
+          "rationale": "opportunity score 16% is below the 70% entry threshold"
+        }
+      },
+      {
+        "symbol": "COST",
+        "layer_1": {
+          "snapshot": {
+            "profile": {
+              "symbol": "COST",
+              "name": "COSTCO WHOLESALE CORP /NEW",
+              "sector": "",
+              "industry": "",
+              "description": "",
+              "currency": "USD",
+              "exchange": ""
+            },
+            "market_price": null,
+            "market_price_basis": "",
+            "market_cap": null,
+            "enterprise_value": null,
+            "trailing_pe": null,
+            "forward_pe": null,
+            "price_to_sales": null,
+            "price_to_book": null,
+            "ev_to_ebitda": null,
+            "peg_ratio": null,
+            "dividend_yield": null,
+            "financials": {
+              "annual": [
+                {
+                  "period": "2022 FY",
+                  "fiscal_year": 2022,
+                  "revenue": 226954000000.0,
+                  "gross_profit": 27572000000.0,
+                  "operating_income": 7793000000.0,
+                  "net_income": 5844000000.0,
+                  "diluted_eps": 13.14,
+                  "free_cash_flow": 3501000000.0,
+                  "cash": 10203000000.0,
+                  "total_debt": 6645000000.0,
+                  "shareholders_equity": 20642000000.0,
+                  "shares_outstanding": 442604145.0
+                },
+                {
+                  "period": "2021 FY",
+                  "fiscal_year": 2021,
+                  "revenue": 195929000000.0,
+                  "gross_profit": 25245000000.0,
+                  "operating_income": 6708000000.0,
+                  "net_income": 5007000000.0,
+                  "diluted_eps": 11.27,
+                  "free_cash_flow": 5370000000.0,
+                  "cash": 11258000000.0,
+                  "total_debt": 7532000000.0,
+                  "shareholders_equity": 17564000000.0,
+                  "shares_outstanding": 441823811.0
+                },
+                {
+                  "period": "2020 FY",
+                  "fiscal_year": 2020,
+                  "revenue": 166761000000.0,
+                  "gross_profit": 21822000000.0,
+                  "operating_income": 5435000000.0,
+                  "net_income": 4002000000.0,
+                  "diluted_eps": 9.02,
+                  "free_cash_flow": 6051000000.0,
+                  "cash": 12277000000.0,
+                  "total_debt": 7609000000.0,
+                  "shareholders_equity": 18284000000.0,
+                  "shares_outstanding": 441228027.0
+                },
+                {
+                  "period": "2019 FY",
+                  "fiscal_year": 2019,
+                  "revenue": 152703000000.0,
+                  "gross_profit": 16465000000.0,
+                  "operating_income": 4737000000.0,
+                  "net_income": 3659000000.0,
+                  "diluted_eps": 8.26,
+                  "free_cash_flow": 3358000000.0,
+                  "cash": 8384000000.0,
+                  "total_debt": 6823000000.0,
+                  "shareholders_equity": 15243000000.0,
+                  "shares_outstanding": 439656950.0
+                },
+                {
+                  "period": "2018 FY",
+                  "fiscal_year": 2018,
+                  "revenue": 141576000000.0,
+                  "gross_profit": 18424000000.0,
+                  "operating_income": 4480000000.0,
+                  "net_income": 3134000000.0,
+                  "diluted_eps": 7.09,
+                  "free_cash_flow": 2805000000.0,
+                  "cash": 6055000000.0,
+                  "total_debt": 6577000000.0,
+                  "shareholders_equity": 12799000000.0,
+                  "shares_outstanding": 438208376.0
+                }
+              ],
+              "quarterly": [
+                {
+                  "period": "2023 Q1",
+                  "fiscal_year": 2023,
+                  "revenue": 54437000000.0,
+                  "gross_profit": 6668000000.0,
+                  "operating_income": 1751000000.0,
+                  "net_income": 1364000000.0,
+                  "diluted_eps": 3.07,
+                  "free_cash_flow": 1553000000.0,
+                  "cash": 10856000000.0,
+                  "total_debt": 6543000000.0,
+                  "shareholders_equity": 21471000000.0,
+                  "shares_outstanding": 443729036.0
+                },
+                {
+                  "period": "2022 Q3",
+                  "fiscal_year": 2022,
+                  "revenue": 52596000000.0,
+                  "gross_profit": 6241000000.0,
+                  "operating_income": 1791000000.0,
+                  "net_income": 1353000000.0,
+                  "diluted_eps": 3.04,
+                  "free_cash_flow": 373000000.0,
+                  "cash": 11193000000.0,
+                  "total_debt": 6584000000.0,
+                  "shareholders_equity": 19968000000.0,
+                  "shares_outstanding": 442962949.0
+                },
+                {
+                  "period": "2022 Q2",
+                  "fiscal_year": 2022,
+                  "revenue": 51904000000.0,
+                  "gross_profit": 6387000000.0,
+                  "operating_income": 1812000000.0,
+                  "net_income": 1299000000.0,
+                  "diluted_eps": 2.92,
+                  "free_cash_flow": -322000000.0,
+                  "cash": 11819000000.0,
+                  "total_debt": 6658000000.0,
+                  "shareholders_equity": 19418000000.0,
+                  "shares_outstanding": 443224290.0
+                },
+                {
+                  "period": "2022 Q1",
+                  "fiscal_year": 2022,
+                  "revenue": 50363000000.0,
+                  "gross_profit": 6411000000.0,
+                  "operating_income": 1693000000.0,
+                  "net_income": 1324000000.0,
+                  "diluted_eps": 2.98,
+                  "free_cash_flow": 2203000000.0,
+                  "cash": 12751000000.0,
+                  "total_debt": 7466000000.0,
+                  "shareholders_equity": 18463000000.0,
+                  "shares_outstanding": 443432486.0
+                },
+                {
+                  "period": "2021 Q3",
+                  "fiscal_year": 2021,
+                  "revenue": 45277000000.0,
+                  "gross_profit": 5862000000.0,
+                  "operating_income": 1663000000.0,
+                  "net_income": 1220000000.0,
+                  "diluted_eps": 2.75,
+                  "free_cash_flow": 2305000000.0,
+                  "cash": 10226000000.0,
+                  "total_debt": 7587000000.0,
+                  "shareholders_equity": 16482000000.0,
+                  "shares_outstanding": 442069091.0
+                },
+                {
+                  "period": "2021 Q2",
+                  "fiscal_year": 2021,
+                  "revenue": 44769000000.0,
+                  "gross_profit": 5691000000.0,
+                  "operating_income": 1340000000.0,
+                  "net_income": 951000000.0,
+                  "diluted_eps": 2.14,
+                  "free_cash_flow": -535000000.0,
+                  "cash": 8637000000.0,
+                  "total_debt": 7617000000.0,
+                  "shareholders_equity": 15652000000.0,
+                  "shares_outstanding": 442533785.0
+                },
+                {
+                  "period": "2021 Q1",
+                  "fiscal_year": 2021,
+                  "revenue": 43208000000.0,
+                  "gross_profit": 5750000000.0,
+                  "operating_income": 1430000000.0,
+                  "net_income": 1166000000.0,
+                  "diluted_eps": 2.62,
+                  "free_cash_flow": 1754000000.0,
+                  "cash": 13590000000.0,
+                  "total_debt": 7625000000.0,
+                  "shareholders_equity": 14860000000.0,
+                  "shares_outstanding": 442955229.0
+                },
+                {
+                  "period": "2021 Q1",
+                  "fiscal_year": 2021,
+                  "revenue": 53383000000.0,
+                  "gross_profit": 6982000000.0,
+                  "operating_income": 1929000000.0,
+                  "net_income": 1389000000.0,
+                  "diluted_eps": 3.13,
+                  "free_cash_flow": null,
+                  "cash": 12277000000.0,
+                  "total_debt": 7609000000.0,
+                  "shareholders_equity": 18284000000.0,
+                  "shares_outstanding": 441228027.0
+                }
+              ]
+            },
+            "prices": null,
+            "source_notes": [
+              "SEC EDGAR companyfacts API.",
+              "Point-in-time view: only facts filed on or before 2023-01-01 were used.",
+              "Quarterly cash-flow figures are derived by differencing consecutive year-to-date filings, because SEC 10-Q cash-flow statements are cumulative rather than discrete."
+            ],
+            "point_in_time_as_of": "2023-01-01"
+          },
+          "point_in_time_verified": true,
+          "collection_error": null
+        },
+        "layer_2": {
+          "measurements": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.033770279439886496,
+              "inputs": {
+                "gross_margin": 0.12148717361227385,
+                "operating_margin": 0.03433735470624003,
+                "net_margin": 0.025749711395260715,
+                "free_cash_flow_margin": 0.0154260334693374,
+                "period": "2022 FY"
+              },
+              "note": ""
+            }
+          ],
+          "scores": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.033770279439886496,
+              "score_0_1": 0.091905,
+              "score_0_100": 9.19,
+              "reference_count": 33,
+              "percentile_granularity_0_100": 3.12,
+              "component_coverage_0_1": 1.0,
+              "component_scores_0_1": {
+                "free_cash_flow_margin": 0.033333,
+                "operating_margin": 0.178571,
+                "net_margin": 0.125,
+                "gross_margin": 0.0
+              },
+              "note": ""
+            }
+          ]
+        },
+        "layer_3": {
+          "horizon_days": 365,
+          "opportunity_score_0_1": 0.091905,
+          "opportunity_score_0_100": 9.19,
+          "uncertainty_0_1": 0.25,
+          "coverage_0_1": 1.0,
+          "context_notes": [
+            "no market-regime input; view is stock-specific only"
+          ]
+        },
+        "layer_4": {
+          "candidate_rank": 12,
+          "candidate_count": 12,
+          "buy_score_0_100": 6.89,
+          "sell_score_0_100": 68.11,
+          "decision_support_label": "no action",
+          "rationale": "opportunity score 9% is below the 70% entry threshold"
+        }
+      },
+      {
+        "symbol": "QCOM",
+        "layer_1": {
+          "snapshot": {
+            "profile": {
+              "symbol": "QCOM",
+              "name": "QUALCOMM INC/DE",
+              "sector": "",
+              "industry": "",
+              "description": "",
+              "currency": "USD",
+              "exchange": ""
+            },
+            "market_price": null,
+            "market_price_basis": "",
+            "market_cap": null,
+            "enterprise_value": null,
+            "trailing_pe": null,
+            "forward_pe": null,
+            "price_to_sales": null,
+            "price_to_book": null,
+            "ev_to_ebitda": null,
+            "peg_ratio": null,
+            "dividend_yield": null,
+            "financials": {
+              "annual": [
+                {
+                  "period": "2022 FY",
+                  "fiscal_year": 2022,
+                  "revenue": 44200000000.0,
+                  "gross_profit": 25565000000.0,
+                  "operating_income": 15860000000.0,
+                  "net_income": 12936000000.0,
+                  "diluted_eps": 11.37,
+                  "free_cash_flow": 6834000000.0,
+                  "cash": 2773000000.0,
+                  "total_debt": 14983000000.0,
+                  "shareholders_equity": 18013000000.0,
+                  "shares_outstanding": 1121000000.0
+                },
+                {
+                  "period": "2021 FY",
+                  "fiscal_year": 2021,
+                  "revenue": 33566000000.0,
+                  "gross_profit": 19304000000.0,
+                  "operating_income": 9789000000.0,
+                  "net_income": 9043000000.0,
+                  "diluted_eps": 7.87,
+                  "free_cash_flow": 8648000000.0,
+                  "cash": 7116000000.0,
+                  "total_debt": 15745000000.0,
+                  "shareholders_equity": 9950000000.0,
+                  "shares_outstanding": 1120000000.0
+                },
+                {
+                  "period": "2020 FY",
+                  "fiscal_year": 2020,
+                  "revenue": 23531000000.0,
+                  "gross_profit": 14276000000.0,
+                  "operating_income": 6255000000.0,
+                  "net_income": 5198000000.0,
+                  "diluted_eps": 4.52,
+                  "free_cash_flow": 4407000000.0,
+                  "cash": 6707000000.0,
+                  "total_debt": 15726000000.0,
+                  "shareholders_equity": 6077000000.0,
+                  "shares_outstanding": 1131000000.0
+                },
+                {
+                  "period": "2019 FY",
+                  "fiscal_year": 2019,
+                  "revenue": 24273000000.0,
+                  "gross_profit": 15674000000.0,
+                  "operating_income": 7667000000.0,
+                  "net_income": 4386000000.0,
+                  "diluted_eps": 3.59,
+                  "free_cash_flow": 6399000000.0,
+                  "cash": 11839000000.0,
+                  "total_debt": 15933000000.0,
+                  "shareholders_equity": 4909000000.0,
+                  "shares_outstanding": 1141844863.0
+                },
+                {
+                  "period": "2018 FY",
+                  "fiscal_year": 2018,
+                  "revenue": 22611000000.0,
+                  "gross_profit": 12367000000.0,
+                  "operating_income": 621000000.0,
+                  "net_income": -4964000000.0,
+                  "diluted_eps": -3.39,
+                  "free_cash_flow": 3124000000.0,
+                  "cash": 11777000000.0,
+                  "total_debt": 15365000000.0,
+                  "shareholders_equity": 807000000.0,
+                  "shares_outstanding": 1212162586.0
+                }
+              ],
+              "quarterly": [
+                {
+                  "period": "2022 Q3",
+                  "fiscal_year": 2022,
+                  "revenue": 10936000000.0,
+                  "gross_profit": 6120000000.0,
+                  "operating_income": 4472000000.0,
+                  "net_income": 3730000000.0,
+                  "diluted_eps": 3.29,
+                  "free_cash_flow": 2341000000.0,
+                  "cash": 2676000000.0,
+                  "total_debt": 15045000000.0,
+                  "shareholders_equity": 16048000000.0,
+                  "shares_outstanding": 1123000000.0
+                },
+                {
+                  "period": "2022 Q2",
+                  "fiscal_year": 2022,
+                  "revenue": 11164000000.0,
+                  "gross_profit": 6516000000.0,
+                  "operating_income": 3858000000.0,
+                  "net_income": 2934000000.0,
+                  "diluted_eps": 2.57,
+                  "free_cash_flow": 2207000000.0,
+                  "cash": 7173000000.0,
+                  "total_debt": 500000000.0,
+                  "shareholders_equity": 13328000000.0,
+                  "shares_outstanding": 1120000000.0
+                },
+                {
+                  "period": "2022 Q1",
+                  "fiscal_year": 2022,
+                  "revenue": 10705000000.0,
+                  "gross_profit": 6402000000.0,
+                  "operating_income": 3864000000.0,
+                  "net_income": 3399000000.0,
+                  "diluted_eps": 2.98,
+                  "free_cash_flow": 1474000000.0,
+                  "cash": 6607000000.0,
+                  "total_debt": 13708000000.0,
+                  "shareholders_equity": 11333000000.0,
+                  "shares_outstanding": 1127000000.0
+                },
+                {
+                  "period": "2021 Q3",
+                  "fiscal_year": 2021,
+                  "revenue": 8060000000.0,
+                  "gross_profit": 4656000000.0,
+                  "operating_income": 2195000000.0,
+                  "net_income": 2027000000.0,
+                  "diluted_eps": 1.77,
+                  "free_cash_flow": 2867000000.0,
+                  "cash": 7399000000.0,
+                  "total_debt": 500000000.0,
+                  "shareholders_equity": 8177000000.0,
+                  "shares_outstanding": 1128000000.0
+                },
+                {
+                  "period": "2021 Q2",
+                  "fiscal_year": 2021,
+                  "revenue": 7935000000.0,
+                  "gross_profit": 4503000000.0,
+                  "operating_income": 2166000000.0,
+                  "net_income": 1762000000.0,
+                  "diluted_eps": 1.53,
+                  "free_cash_flow": 2428000000.0,
+                  "cash": 6000000000.0,
+                  "total_debt": 15235000000.0,
+                  "shareholders_equity": 7424000000.0,
+                  "shares_outstanding": 1128000000.0
+                },
+                {
+                  "period": "2021 Q1",
+                  "fiscal_year": 2021,
+                  "revenue": 8235000000.0,
+                  "gross_profit": 4746000000.0,
+                  "operating_income": 2526000000.0,
+                  "net_income": 2455000000.0,
+                  "diluted_eps": 2.12,
+                  "free_cash_flow": 2706000000.0,
+                  "cash": 7076000000.0,
+                  "total_debt": 15231000000.0,
+                  "shareholders_equity": 7380000000.0,
+                  "shares_outstanding": 1136000000.0
+                },
+                {
+                  "period": "2021 Q1",
+                  "fiscal_year": 2021,
+                  "revenue": 8346000000.0,
+                  "gross_profit": null,
+                  "operating_income": 3452000000.0,
+                  "net_income": 2960000000.0,
+                  "diluted_eps": 2.58,
+                  "free_cash_flow": null,
+                  "cash": 6707000000.0,
+                  "total_debt": 15726000000.0,
+                  "shareholders_equity": 6077000000.0,
+                  "shares_outstanding": 1131000000.0
+                },
+                {
+                  "period": "2020 Q3",
+                  "fiscal_year": 2020,
+                  "revenue": 4893000000.0,
+                  "gross_profit": 2813000000.0,
+                  "operating_income": 782000000.0,
+                  "net_income": 845000000.0,
+                  "diluted_eps": 0.74,
+                  "free_cash_flow": 1454000000.0,
+                  "cash": 6120000000.0,
+                  "total_debt": 15925000000.0,
+                  "shareholders_equity": 3306000000.0,
+                  "shares_outstanding": 1128265865.0
+                }
+              ]
+            },
+            "prices": null,
+            "source_notes": [
+              "SEC EDGAR companyfacts API.",
+              "Point-in-time view: only facts filed on or before 2023-01-01 were used.",
+              "Quarterly cash-flow figures are derived by differencing consecutive year-to-date filings, because SEC 10-Q cash-flow statements are cumulative rather than discrete."
+            ],
+            "point_in_time_as_of": "2023-01-01"
+          },
+          "point_in_time_verified": true,
+          "collection_error": null
+        },
+        "layer_2": {
+          "measurements": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.2858665158371041,
+              "inputs": {
+                "gross_margin": 0.5783936651583711,
+                "operating_margin": 0.3588235294117647,
+                "net_margin": 0.29266968325791853,
+                "free_cash_flow_margin": 0.15461538461538463,
+                "period": "2022 FY"
+              },
+              "note": ""
+            }
+          ],
+          "scores": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.2858665158371041,
+              "score_0_1": 0.563974,
+              "score_0_100": 56.4,
+              "reference_count": 33,
+              "percentile_granularity_0_100": 3.12,
+              "component_coverage_0_1": 1.0,
+              "component_scores_0_1": {
+                "free_cash_flow_margin": 0.366667,
+                "operating_margin": 0.75,
+                "net_margin": 0.75,
+                "gross_margin": 0.423077
+              },
+              "note": ""
+            }
+          ]
+        },
+        "layer_3": {
+          "horizon_days": 365,
+          "opportunity_score_0_1": 0.563974,
+          "opportunity_score_0_100": 56.4,
+          "uncertainty_0_1": 0.25,
+          "coverage_0_1": 1.0,
+          "context_notes": [
+            "no market-regime input; view is stock-specific only"
+          ]
+        },
+        "layer_4": {
+          "candidate_rank": 7,
+          "candidate_count": 12,
+          "buy_score_0_100": 42.3,
+          "sell_score_0_100": 32.7,
+          "decision_support_label": "no action",
+          "rationale": "opportunity score 56% is below the 70% entry threshold"
+        }
+      },
+      {
+        "symbol": "TXN",
+        "layer_1": {
+          "snapshot": {
+            "profile": {
+              "symbol": "TXN",
+              "name": "TEXAS INSTRUMENTS INCORPORATED",
+              "sector": "",
+              "industry": "",
+              "description": "",
+              "currency": "USD",
+              "exchange": ""
+            },
+            "market_price": null,
+            "market_price_basis": "",
+            "market_cap": null,
+            "enterprise_value": null,
+            "trailing_pe": null,
+            "forward_pe": null,
+            "price_to_sales": null,
+            "price_to_book": null,
+            "ev_to_ebitda": null,
+            "peg_ratio": null,
+            "dividend_yield": null,
+            "financials": {
+              "annual": [
+                {
+                  "period": "2021 FY",
+                  "fiscal_year": 2021,
+                  "revenue": 18344000000.0,
+                  "gross_profit": 12376000000.0,
+                  "operating_income": 8960000000.0,
+                  "net_income": 7769000000.0,
+                  "diluted_eps": 8.26,
+                  "free_cash_flow": 6294000000.0,
+                  "cash": 4631000000.0,
+                  "total_debt": 7741000000.0,
+                  "shareholders_equity": 13333000000.0,
+                  "shares_outstanding": 923547062.0
+                },
+                {
+                  "period": "2020 FY",
+                  "fiscal_year": 2020,
+                  "revenue": 14461000000.0,
+                  "gross_profit": 9269000000.0,
+                  "operating_income": 5894000000.0,
+                  "net_income": 5595000000.0,
+                  "diluted_eps": 5.97,
+                  "free_cash_flow": 5490000000.0,
+                  "cash": 3107000000.0,
+                  "total_debt": 6798000000.0,
+                  "shareholders_equity": 9187000000.0,
+                  "shares_outstanding": 920239191.0
+                },
+                {
+                  "period": "2019 FY",
+                  "fiscal_year": 2019,
+                  "revenue": 14383000000.0,
+                  "gross_profit": 9164000000.0,
+                  "operating_income": 5723000000.0,
+                  "net_income": 5017000000.0,
+                  "diluted_eps": 5.24,
+                  "free_cash_flow": 5802000000.0,
+                  "cash": 2437000000.0,
+                  "total_debt": 5803000000.0,
+                  "shareholders_equity": 8907000000.0,
+                  "shares_outstanding": 933975619.0
+                },
+                {
+                  "period": "2018 FY",
+                  "fiscal_year": 2018,
+                  "revenue": 15784000000.0,
+                  "gross_profit": 10277000000.0,
+                  "operating_income": 6713000000.0,
+                  "net_income": 5580000000.0,
+                  "diluted_eps": 5.59,
+                  "free_cash_flow": 6058000000.0,
+                  "cash": 2438000000.0,
+                  "total_debt": 5068000000.0,
+                  "shareholders_equity": 8994000000.0,
+                  "shares_outstanding": 938484603.0
+                },
+                {
+                  "period": "2017 FY",
+                  "fiscal_year": 2017,
+                  "revenue": 14961000000.0,
+                  "gross_profit": 9614000000.0,
+                  "operating_income": 6083000000.0,
+                  "net_income": 3682000000.0,
+                  "diluted_eps": 3.61,
+                  "free_cash_flow": 4668000000.0,
+                  "cash": 1656000000.0,
+                  "total_debt": 4077000000.0,
+                  "shareholders_equity": 10337000000.0,
+                  "shares_outstanding": 983787502.0
+                }
+              ],
+              "quarterly": [
+                {
+                  "period": "2022 Q3",
+                  "fiscal_year": 2022,
+                  "revenue": 5241000000.0,
+                  "gross_profit": 3617000000.0,
+                  "operating_income": 2678000000.0,
+                  "net_income": 2295000000.0,
+                  "diluted_eps": 2.47,
+                  "free_cash_flow": 1976000000.0,
+                  "cash": 3169000000.0,
+                  "total_debt": 7937000000.0,
+                  "shareholders_equity": 14507000000.0,
+                  "shares_outstanding": 907571712.0
+                },
+                {
+                  "period": "2022 Q2",
+                  "fiscal_year": 2022,
+                  "revenue": 5212000000.0,
+                  "gross_profit": 3625000000.0,
+                  "operating_income": 2723000000.0,
+                  "net_income": 2291000000.0,
+                  "diluted_eps": 2.45,
+                  "free_cash_flow": 1171000000.0,
+                  "cash": 3802000000.0,
+                  "total_debt": 7244000000.0,
+                  "shareholders_equity": 14092000000.0,
+                  "shares_outstanding": 913707365.0
+                },
+                {
+                  "period": "2022 Q1",
+                  "fiscal_year": 2022,
+                  "revenue": 4905000000.0,
+                  "gross_profit": 3442000000.0,
+                  "operating_income": 2563000000.0,
+                  "net_income": 2201000000.0,
+                  "diluted_eps": 2.35,
+                  "free_cash_flow": 1701000000.0,
+                  "cash": 3505000000.0,
+                  "total_debt": 7742000000.0,
+                  "shareholders_equity": 14017000000.0,
+                  "shares_outstanding": 922133845.0
+                },
+                {
+                  "period": "2021 Q3",
+                  "fiscal_year": 2021,
+                  "revenue": 4643000000.0,
+                  "gross_profit": 3152000000.0,
+                  "operating_income": 2305000000.0,
+                  "net_income": 1947000000.0,
+                  "diluted_eps": 2.07,
+                  "free_cash_flow": 1942000000.0,
+                  "cash": 5663000000.0,
+                  "total_debt": 7739000000.0,
+                  "shareholders_equity": 12151000000.0,
+                  "shares_outstanding": 923526047.0
+                },
+                {
+                  "period": "2021 Q2",
+                  "fiscal_year": 2021,
+                  "revenue": 4580000000.0,
+                  "gross_profit": 3077000000.0,
+                  "operating_income": 2213000000.0,
+                  "net_income": 1931000000.0,
+                  "diluted_eps": 2.05,
+                  "free_cash_flow": 1735000000.0,
+                  "cash": 3649000000.0,
+                  "total_debt": 6251000000.0,
+                  "shareholders_equity": 11153000000.0,
+                  "shares_outstanding": 923209971.0
+                },
+                {
+                  "period": "2021 Q1",
+                  "fiscal_year": 2021,
+                  "revenue": 4289000000.0,
+                  "gross_profit": 2797000000.0,
+                  "operating_income": 1939000000.0,
+                  "net_income": 1753000000.0,
+                  "diluted_eps": 1.87,
+                  "free_cash_flow": 1542000000.0,
+                  "cash": 2442000000.0,
+                  "total_debt": 6250000000.0,
+                  "shareholders_equity": 10166000000.0,
+                  "shares_outstanding": 923523523.0
+                },
+                {
+                  "period": "2020 Q4",
+                  "fiscal_year": 2020,
+                  "revenue": 4076000000.0,
+                  "gross_profit": 2646000000.0,
+                  "operating_income": 1813000000.0,
+                  "net_income": 1688000000.0,
+                  "diluted_eps": 1.8,
+                  "free_cash_flow": 1913000000.0,
+                  "cash": 3107000000.0,
+                  "total_debt": 6798000000.0,
+                  "shareholders_equity": 9187000000.0,
+                  "shares_outstanding": 920239191.0
+                },
+                {
+                  "period": "2020 Q3",
+                  "fiscal_year": 2020,
+                  "revenue": 3817000000.0,
+                  "gross_profit": 2453000000.0,
+                  "operating_income": 1609000000.0,
+                  "net_income": 1353000000.0,
+                  "diluted_eps": 1.45,
+                  "free_cash_flow": 1297000000.0,
+                  "cash": 2822000000.0,
+                  "total_debt": 6797000000.0,
+                  "shareholders_equity": 8325000000.0,
+                  "shares_outstanding": 917942130.0
+                }
+              ]
+            },
+            "prices": null,
+            "source_notes": [
+              "SEC EDGAR companyfacts API.",
+              "Point-in-time view: only facts filed on or before 2023-01-01 were used.",
+              "Quarterly cash-flow figures are derived by differencing consecutive year-to-date filings, because SEC 10-Q cash-flow statements are cumulative rather than discrete."
+            ],
+            "point_in_time_as_of": "2023-01-01"
+          },
+          "point_in_time_verified": true,
+          "collection_error": null
+        },
+        "layer_2": {
+          "measurements": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.43594635848233754,
+              "inputs": {
+                "gross_margin": 0.6746620148277366,
+                "operating_margin": 0.48844308765808986,
+                "net_margin": 0.42351722634103794,
+                "free_cash_flow_margin": 0.34310946358482336,
+                "period": "2021 FY"
+              },
+              "note": ""
+            }
+          ],
+          "scores": [
+            {
+              "dimension": "quality",
+              "raw_value": 0.43594635848233754,
+              "score_0_1": 0.86842,
+              "score_0_100": 86.84,
+              "reference_count": 33,
+              "percentile_granularity_0_100": 3.12,
+              "component_coverage_0_1": 1.0,
+              "component_scores_0_1": {
+                "free_cash_flow_margin": 0.8,
+                "operating_margin": 0.964286,
+                "net_margin": 0.96875,
+                "gross_margin": 0.653846
+              },
+              "note": ""
+            }
+          ]
+        },
+        "layer_3": {
+          "horizon_days": 365,
+          "opportunity_score_0_1": 0.86842,
+          "opportunity_score_0_100": 86.84,
+          "uncertainty_0_1": 0.25,
+          "coverage_0_1": 1.0,
+          "context_notes": [
+            "no market-regime input; view is stock-specific only"
+          ]
+        },
+        "layer_4": {
+          "candidate_rank": 2,
+          "candidate_count": 12,
+          "buy_score_0_100": 65.13,
+          "sell_score_0_100": 9.87,
+          "decision_support_label": "buy",
+          "rationale": "reference-normalized opportunity score 87% clears the 70% entry threshold plus a 10% switching-cost margin"
+        }
+      }
+    ],
+    "reference_universe": [
+      {
+        "symbol": "AMD",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.2316964829013022,
+            "inputs": {
+              "gross_margin": 0.4824753559693319,
+              "operating_margin": 0.22197882438846295,
+              "net_margin": 0.1924059875867105,
+              "free_cash_flow_margin": 0.19593525617622004,
+              "period": "2021 FY"
+            },
+            "note": ""
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.2316964829013022,
+            "score_0_1": 0.435696,
+            "score_0_100": 43.57,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 1.0,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.433333,
+              "operating_margin": 0.464286,
+              "net_margin": 0.5,
+              "gross_margin": 0.230769
+            },
+            "note": ""
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "INTC",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.23657496456772625,
+            "inputs": {
+              "gross_margin": 0.5544518121077141,
+              "operating_margin": 0.2462036849564689,
+              "net_margin": 0.2514172909495849,
+              "free_cash_flow_margin": 0.14246304920024297,
+              "period": "2021 FY"
+            },
+            "note": ""
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.23657496456772625,
+            "score_0_1": 0.443567,
+            "score_0_100": 44.36,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 1.0,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.333333,
+              "operating_margin": 0.535714,
+              "net_margin": 0.59375,
+              "gross_margin": 0.307692
+            },
+            "note": ""
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "GOOGL",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.3116609803716081,
+            "inputs": {
+              "gross_margin": 0.5693980290098084,
+              "operating_margin": 0.3055228868524319,
+              "net_margin": 0.2951167728237792,
+              "free_cash_flow_margin": 0.2601023921253547,
+              "period": "2021 FY"
+            },
+            "note": ""
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.3116609803716081,
+            "score_0_1": 0.621103,
+            "score_0_100": 62.11,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 1.0,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.566667,
+              "operating_margin": 0.678571,
+              "net_margin": 0.78125,
+              "gross_margin": 0.346154
+            },
+            "note": ""
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "ORCL",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.173641218975809,
+            "inputs": {
+              "gross_margin": null,
+              "operating_margin": 0.2574458058435438,
+              "net_margin": 0.15827049952874647,
+              "free_cash_flow_margin": 0.11847313854853911,
+              "period": "2022 FY"
+            },
+            "note": "missing gross_margin"
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.173641218975809,
+            "score_0_1": 0.416429,
+            "score_0_100": 41.64,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 0.9,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.3,
+              "operating_margin": 0.571429,
+              "net_margin": 0.375
+            },
+            "note": "scored on 90% of component weight and shrunk toward neutral; missing gross_margin"
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "CRM",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.17035331420806282,
+            "inputs": {
+              "gross_margin": 0.7347878604861845,
+              "operating_margin": 0.020685489959232976,
+              "net_margin": 0.054507020987467916,
+              "free_cash_flow_margin": 0.1994186924354522,
+              "period": "2022 FY"
+            },
+            "note": ""
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.17035331420806282,
+            "score_0_1": 0.351983,
+            "score_0_100": 35.2,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 1.0,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.466667,
+              "operating_margin": 0.107143,
+              "net_margin": 0.28125,
+              "gross_margin": 0.769231
+            },
+            "note": ""
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "ADBE",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.43394361735825154,
+            "inputs": {
+              "gross_margin": 0.8818498574596135,
+              "operating_margin": 0.3675641431738993,
+              "net_margin": 0.3054798859676908,
+              "free_cash_flow_margin": 0.4359835286664555,
+              "period": "2021 FY"
+            },
+            "note": ""
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.43394361735825154,
+            "score_0_1": 0.854368,
+            "score_0_100": 85.44,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 1.0,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.9,
+              "operating_margin": 0.785714,
+              "net_margin": 0.8125,
+              "gross_margin": 0.961538
+            },
+            "note": ""
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "SNAP",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.00429203157213616,
+            "inputs": {
+              "gross_margin": 0.5748784080243903,
+              "operating_margin": -0.17052728071181097,
+              "net_margin": -0.11852060019703438,
+              "free_cash_flow_margin": 0.05416623755661824,
+              "period": "2021 FY"
+            },
+            "note": ""
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.00429203157213616,
+            "score_0_1": 0.145128,
+            "score_0_100": 14.51,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 1.0,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.266667,
+              "operating_margin": 0.0,
+              "net_margin": 0.0,
+              "gross_margin": 0.384615
+            },
+            "note": ""
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "PINS",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.2573924943377242,
+            "inputs": {
+              "gross_margin": 0.7946801953586987,
+              "operating_margin": 0.12652582769691706,
+              "net_margin": 0.12274425364823564,
+              "free_cash_flow_margin": 0.2885446894078301,
+              "period": "2021 FY"
+            },
+            "note": ""
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.2573924943377242,
+            "score_0_1": 0.508819,
+            "score_0_100": 50.88,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 1.0,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.6,
+              "operating_margin": 0.392857,
+              "net_margin": 0.3125,
+              "gross_margin": 0.884615
+            },
+            "note": ""
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "ADI",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.3160497797852214,
+            "inputs": {
+              "gross_margin": 0.6269771489866824,
+              "operating_margin": 0.2729076765990345,
+              "net_margin": 0.22878073520014602,
+              "free_cash_flow_margin": 0.314309037167034,
+              "period": "2022 FY"
+            },
+            "note": ""
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.3160497797852214,
+            "score_0_1": 0.622024,
+            "score_0_100": 62.2,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 1.0,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.666667,
+              "operating_margin": 0.642857,
+              "net_margin": 0.5625,
+              "gross_margin": 0.5
+            },
+            "note": ""
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "MRK",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.2812089356110381,
+            "inputs": {
+              "gross_margin": 0.7202283180026281,
+              "operating_margin": null,
+              "net_margin": 0.26792460578186594,
+              "free_cash_flow_margin": 0.17809625492772668,
+              "period": "2021 FY"
+            },
+            "note": "missing operating_margin"
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.2812089356110381,
+            "score_0_1": 0.508077,
+            "score_0_100": 50.81,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 0.7,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.4,
+              "net_margin": 0.625,
+              "gross_margin": 0.730769
+            },
+            "note": "scored on 70% of component weight and shrunk toward neutral; missing operating_margin"
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "LLY",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.378658398779592,
+            "inputs": {
+              "gross_margin": 0.7417650714729646,
+              "operating_margin": null,
+              "net_margin": 0.19710506243290582,
+              "free_cash_flow_margin": null,
+              "period": "2021 FY"
+            },
+            "note": "missing free_cash_flow_margin, operating_margin"
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.378658398779592,
+            "score_0_1": null,
+            "score_0_100": null,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 0.3,
+            "component_scores_0_1": {
+              "net_margin": 0.53125,
+              "gross_margin": 0.807692
+            },
+            "note": "component coverage 30% is below the 50% floor; the dimension cannot be scored comparably"
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "BMY",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.34299573445849185,
+            "inputs": {
+              "gross_margin": 0.7857065861808774,
+              "operating_margin": null,
+              "net_margin": 0.15078150264093995,
+              "free_cash_flow_margin": 0.32842513743667134,
+              "period": "2021 FY"
+            },
+            "note": "missing operating_margin"
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.34299573445849185,
+            "score_0_1": 0.583365,
+            "score_0_100": 58.34,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 0.7,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.7,
+              "net_margin": 0.34375,
+              "gross_margin": 0.846154
+            },
+            "note": "scored on 70% of component weight and shrunk toward neutral; missing operating_margin"
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "WBA",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.037497268336058716,
+            "inputs": {
+              "gross_margin": 0.2129944311733721,
+              "operating_margin": 0.01045191141119643,
+              "net_margin": 0.032682004174736067,
+              "free_cash_flow_margin": 0.01631462740103841,
+              "period": "2022 FY"
+            },
+            "note": ""
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.037497268336058716,
+            "score_0_1": 0.084977,
+            "score_0_100": 8.5,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 1.0,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.066667,
+              "operating_margin": 0.035714,
+              "net_margin": 0.21875,
+              "gross_margin": 0.038462
+            },
+            "note": ""
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "CI",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.08727888264647649,
+            "inputs": {
+              "gross_margin": 0.3247107618423925,
+              "operating_margin": 0.04558301451073657,
+              "net_margin": 0.031106745252128355,
+              "free_cash_flow_margin": null,
+              "period": "2021 FY"
+            },
+            "note": "missing free_cash_flow_margin"
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.08727888264647649,
+            "score_0_1": 0.338599,
+            "score_0_100": 33.86,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 0.6,
+            "component_scores_0_1": {
+              "operating_margin": 0.285714,
+              "net_margin": 0.1875,
+              "gross_margin": 0.153846
+            },
+            "note": "scored on 60% of component weight and shrunk toward neutral; missing free_cash_flow_margin"
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "HUM",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.02554121587637912,
+            "inputs": {
+              "gross_margin": null,
+              "operating_margin": 0.037898487912934604,
+              "net_margin": 0.03531012231532312,
+              "free_cash_flow_margin": 0.011388808629490514,
+              "period": "2021 FY"
+            },
+            "note": "missing gross_margin"
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.02554121587637912,
+            "score_0_1": 0.164286,
+            "score_0_100": 16.43,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 0.9,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.0,
+              "operating_margin": 0.214286,
+              "net_margin": 0.25
+            },
+            "note": "scored on 90% of component weight and shrunk toward neutral; missing gross_margin"
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "CNC",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.11384267224939186,
+            "inputs": {
+              "gross_margin": 0.958519447717044,
+              "operating_margin": 0.015120822491375877,
+              "net_margin": 0.011416899044777638,
+              "free_cash_flow_margin": 0.027927752303297932,
+              "period": "2021 FY"
+            },
+            "note": ""
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.11384267224939186,
+            "score_0_1": 0.194345,
+            "score_0_100": 19.43,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 1.0,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.166667,
+              "operating_margin": 0.071429,
+              "net_margin": 0.03125,
+              "gross_margin": 1.0
+            },
+            "note": ""
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "V",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.5984646878198566,
+            "inputs": {
+              "gross_margin": null,
+              "operating_margin": 0.6418628454452405,
+              "net_margin": 0.5103036506311839,
+              "free_cash_flow_margin": 0.6099965881951552,
+              "period": "2022 FY"
+            },
+            "note": "missing gross_margin"
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.5984646878198566,
+            "score_0_1": 0.95,
+            "score_0_100": 95.0,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 0.9,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 1.0,
+              "operating_margin": 1.0,
+              "net_margin": 1.0
+            },
+            "note": "scored on 90% of component weight and shrunk toward neutral; missing gross_margin"
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "MA",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.3121460881219635,
+            "inputs": {
+              "gross_margin": null,
+              "operating_margin": 0.337812028815547,
+              "net_margin": 0.29107053107723235,
+              "free_cash_flow_margin": 0.3034344111241414,
+              "period": "2021 FY"
+            },
+            "note": "missing gross_margin"
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.3121460881219635,
+            "score_0_1": 0.661369,
+            "score_0_100": 66.14,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 0.9,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.633333,
+              "operating_margin": 0.714286,
+              "net_margin": 0.71875
+            },
+            "note": "scored on 90% of component weight and shrunk toward neutral; missing gross_margin"
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "AXP",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.4119161014095348,
+            "inputs": {
+              "gross_margin": null,
+              "operating_margin": null,
+              "net_margin": 0.29080675422138835,
+              "free_cash_flow_margin": 0.472470775003608,
+              "period": "2021 FY"
+            },
+            "note": "missing gross_margin, operating_margin"
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.4119161014095348,
+            "score_0_1": 0.710833,
+            "score_0_100": 71.08,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 0.6,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.933333,
+              "net_margin": 0.6875
+            },
+            "note": "scored on 60% of component weight and shrunk toward neutral; missing gross_margin, operating_margin"
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "KR",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.02259885639875197,
+            "inputs": {
+              "gross_margin": null,
+              "operating_margin": 0.025216117428637736,
+              "net_margin": 0.012002494778370851,
+              "free_cash_flow_margin": 0.0259340914365282,
+              "period": "2021 FY"
+            },
+            "note": "missing gross_margin"
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.02259885639875197,
+            "score_0_1": 0.15869,
+            "score_0_100": 15.87,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 0.9,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.133333,
+              "operating_margin": 0.142857,
+              "net_margin": 0.0625
+            },
+            "note": "scored on 90% of component weight and shrunk toward neutral; missing gross_margin"
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "MCHP",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.3292791273878814,
+            "inputs": {
+              "gross_margin": 0.6523479306249909,
+              "operating_margin": 0.2711665615974432,
+              "net_margin": 0.18846486534035098,
+              "free_cash_flow_margin": 0.3625034819451978,
+              "period": "2022 FY"
+            },
+            "note": ""
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.3292791273878814,
+            "score_0_1": 0.666918,
+            "score_0_100": 66.69,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 1.0,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.833333,
+              "operating_margin": 0.607143,
+              "net_margin": 0.46875,
+              "gross_margin": 0.576923
+            },
+            "note": ""
+          }
+        ],
+        "collection_error": null
+      },
+      {
+        "symbol": "NXPI",
+        "measurements": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.242230859622164,
+            "inputs": {
+              "gross_margin": 0.5484045918828527,
+              "operating_margin": 0.2334809726114074,
+              "net_margin": 0.16912229955708216,
+              "free_cash_flow_margin": 0.2088041218476001,
+              "period": "2021 FY"
+            },
+            "note": ""
+          }
+        ],
+        "scores": [
+          {
+            "dimension": "quality",
+            "raw_value": 0.242230859622164,
+            "score_0_1": 0.464423,
+            "score_0_100": 46.44,
+            "reference_count": 33,
+            "percentile_granularity_0_100": 3.12,
+            "component_coverage_0_1": 1.0,
+            "component_scores_0_1": {
+              "free_cash_flow_margin": 0.5,
+              "operating_margin": 0.5,
+              "net_margin": 0.4375,
+              "gross_margin": 0.269231
+            },
+            "note": ""
+          }
+        ],
+        "collection_error": null
+      }
+    ],
+    "collection_errors": {},
+    "historical_evaluation": {
+      "separation": "Outcomes were fetched after the point-in-time analysis completed and were not available to the model.",
+      "outcomes": [
+        {
+          "symbol": "NVDA",
+          "as_of": "2023-01-01",
+          "horizon_days": 365,
+          "start_date": "2023-01-01",
+          "end_date": "2024-01-01",
+          "symbol_return": 2.39017188780971,
+          "benchmark_return": 0.2617578836134973,
+          "excess_return": 2.1284140041962125
+        },
+        {
+          "symbol": "MSFT",
+          "as_of": "2023-01-01",
+          "horizon_days": 365,
+          "start_date": "2023-01-01",
+          "end_date": "2024-01-01",
+          "symbol_return": 0.5819123830503647,
+          "benchmark_return": 0.2617578836134973,
+          "excess_return": 0.32015449943686747
+        },
+        {
+          "symbol": "META",
+          "as_of": "2023-01-01",
+          "horizon_days": 365,
+          "start_date": "2023-01-01",
+          "end_date": "2024-01-01",
+          "symbol_return": 1.941332499184409,
+          "benchmark_return": 0.2617578836134973,
+          "excess_return": 1.6795746155709117
+        },
+        {
+          "symbol": "AVGO",
+          "as_of": "2023-01-01",
+          "horizon_days": 365,
+          "start_date": "2023-01-01",
+          "end_date": "2024-01-01",
+          "symbol_return": 1.041842488129321,
+          "benchmark_return": 0.2617578836134973,
+          "excess_return": 0.7800846045158236
+        },
+        {
+          "symbol": "PFE",
+          "as_of": "2023-01-01",
+          "horizon_days": 365,
+          "start_date": "2023-01-01",
+          "end_date": "2024-01-01",
+          "symbol_return": -0.4126411102618779,
+          "benchmark_return": 0.2617578836134973,
+          "excess_return": -0.6743989938753752
+        },
+        {
+          "symbol": "CVS",
+          "as_of": "2023-01-01",
+          "horizon_days": 365,
+          "start_date": "2023-01-01",
+          "end_date": "2024-01-01",
+          "symbol_return": -0.12533658684170712,
+          "benchmark_return": 0.2617578836134973,
+          "excess_return": -0.3870944704552044
+        },
+        {
+          "symbol": "PYPL",
+          "as_of": "2023-01-01",
+          "horizon_days": 365,
+          "start_date": "2023-01-01",
+          "end_date": "2024-01-01",
+          "symbol_return": -0.13774218926682025,
+          "benchmark_return": 0.2617578836134973,
+          "excess_return": -0.3995000728803175
+        },
+        {
+          "symbol": "TGT",
+          "as_of": "2023-01-01",
+          "horizon_days": 365,
+          "start_date": "2023-01-01",
+          "end_date": "2024-01-01",
+          "symbol_return": -0.01350252155523024,
+          "benchmark_return": 0.2617578836134973,
+          "excess_return": -0.2752604051687275
+        },
+        {
+          "symbol": "WMT",
+          "as_of": "2023-01-01",
+          "horizon_days": 365,
+          "start_date": "2023-01-01",
+          "end_date": "2024-01-01",
+          "symbol_return": 0.12881441008377048,
+          "benchmark_return": 0.2617578836134973,
+          "excess_return": -0.1329434735297268
+        },
+        {
+          "symbol": "COST",
+          "as_of": "2023-01-01",
+          "horizon_days": 365,
+          "start_date": "2023-01-01",
+          "end_date": "2024-01-01",
+          "symbol_return": 0.4900386755583652,
+          "benchmark_return": 0.2617578836134973,
+          "excess_return": 0.22828079194486794
+        },
+        {
+          "symbol": "QCOM",
+          "as_of": "2023-01-01",
+          "horizon_days": 365,
+          "start_date": "2023-01-01",
+          "end_date": "2024-01-01",
+          "symbol_return": 0.35073642530761995,
+          "benchmark_return": 0.2617578836134973,
+          "excess_return": 0.08897854169412267
+        },
+        {
+          "symbol": "TXN",
+          "as_of": "2023-01-01",
+          "horizon_days": 365,
+          "start_date": "2023-01-01",
+          "end_date": "2024-01-01",
+          "symbol_return": 0.06408987849793468,
+          "benchmark_return": 0.2617578836134973,
+          "excess_return": -0.1976680051155626
+        }
+      ],
+      "errors": {}
+    }
+  },
+  "benchmark_error": null
+}

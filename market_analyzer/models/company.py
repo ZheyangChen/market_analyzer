@@ -21,6 +21,7 @@ class CompanyProfile:
 class CompanySnapshot:
     profile: CompanyProfile
     market_price: float | None = None
+    market_price_basis: str = ""
     market_cap: float | None = None
     enterprise_value: float | None = None
     trailing_pe: float | None = None
@@ -33,6 +34,9 @@ class CompanySnapshot:
     financials: FinancialStatement | None = None
     prices: PriceSeries | None = None
     source_notes: tuple[str, ...] = ()
+    # Exact historical date this snapshot can prove it represents. `None` means either a current
+    # snapshot or a provider that could not honour a historical request.
+    point_in_time_as_of: str | None = None
 
     @property
     def symbol(self) -> str:

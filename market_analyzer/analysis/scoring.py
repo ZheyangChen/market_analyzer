@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from market_analyzer.analysis.params import DEFAULT_SCORING_PARAMS, ScoringParams
 from market_analyzer.models.analysis import AnalysisFinding, ValuationLabel
 from market_analyzer.models.company import CompanySnapshot
 from market_analyzer.models.valuation import ValuationRange
@@ -9,6 +10,7 @@ def classify_valuation(
     company: CompanySnapshot,
     valuation_range: ValuationRange | None,
     findings: tuple[AnalysisFinding, ...],
+    params: ScoringParams = DEFAULT_SCORING_PARAMS,
 ) -> tuple[ValuationLabel, str, str]:
     if company.market_price is None or valuation_range is None or valuation_range.base is None:
         return (
@@ -31,15 +33,17 @@ def classify_valuation(
 
     gap = price / fair_value - 1
 
-    if gap <= -0.15:
+    if gap <= params.undervalued_gap:
         label = ValuationLabel.POSSIBLY_UNDERVALUED
-    elif gap >= 0.15:
+    elif gap >= params.overvalued_gap:
         label = ValuationLabel.POSSIBLY_OVERVALUED
     else:
         label = ValuationLabel.FAIRLY_VALUED
 
+    # Confidence must reflect whether the inputs were real, not how many findings were emitted:
+    # every module returns a finding even when it had no data, so counting them proves nothing.
     confidence = "low"
-    if len(findings) >= 3 and valuation_range.methods:
+    if valuation_range.methods and _has_substantive_evidence(findings):
         confidence = "medium"
 
     summary = (
@@ -47,3 +51,11 @@ def classify_valuation(
         f"produced by the available valuation methods."
     )
     return label, confidence, summary
+
+
+def _has_substantive_evidence(findings: tuple[AnalysisFinding, ...]) -> bool:
+    """True when at least one finding carried real numbers rather than a placeholder."""
+    return any(
+        finding.score is not None or any(value is not None for value in finding.evidence.values())
+        for finding in findings
+    )

@@ -1,5 +1,6 @@
 import json
 import unittest
+from dataclasses import replace
 
 from market_analyzer.analysis.scoring import classify_valuation
 from market_analyzer.analysis.valuation_multiples import simple_peer_pe_valuation
@@ -128,6 +129,7 @@ class MarketAnalyzerTests(unittest.TestCase):
                                     "fp": "FY",
                                     "form": "10-K",
                                     "filed": "2026-01-31",
+                                    "start": "2025-01-01",
                                     "end": "2025-12-31",
                                     "val": 1000,
                                 }
@@ -142,6 +144,7 @@ class MarketAnalyzerTests(unittest.TestCase):
                                     "fp": "FY",
                                     "form": "10-K",
                                     "filed": "2026-01-31",
+                                    "start": "2025-01-01",
                                     "end": "2025-12-31",
                                     "val": 600,
                                 }
@@ -156,6 +159,7 @@ class MarketAnalyzerTests(unittest.TestCase):
                                     "fp": "FY",
                                     "form": "10-K",
                                     "filed": "2026-01-31",
+                                    "start": "2025-01-01",
                                     "end": "2025-12-31",
                                     "val": 250,
                                 }
@@ -170,6 +174,7 @@ class MarketAnalyzerTests(unittest.TestCase):
                                     "fp": "FY",
                                     "form": "10-K",
                                     "filed": "2026-01-31",
+                                    "start": "2025-01-01",
                                     "end": "2025-12-31",
                                     "val": 300,
                                 }
@@ -184,6 +189,7 @@ class MarketAnalyzerTests(unittest.TestCase):
                                     "fp": "FY",
                                     "form": "10-K",
                                     "filed": "2026-01-31",
+                                    "start": "2025-01-01",
                                     "end": "2025-12-31",
                                     "val": 50,
                                 }
@@ -337,7 +343,10 @@ class SecPeriodSelectionTests(unittest.TestCase):
 
         snapshot = parse_sec_company_facts(payload, symbol="EXM")
 
-        self.assertIsNone(snapshot.financials.latest_annual().revenue)
+        # Periods are discovered from the dates facts actually cover, so a 90-day span never
+        # becomes an annual period in the first place.
+        self.assertEqual(snapshot.financials.annual, ())
+        self.assertIsNone(snapshot.financials.latest_annual())
 
     def test_quarterly_cash_flow_is_derived_by_differencing_year_to_date_filings(self):
         # SEC 10-Q cash-flow statements are cumulative, so no discrete 3-month fact exists.
@@ -413,8 +422,10 @@ class SecPeriodSelectionTests(unittest.TestCase):
 
         quarters = parse_sec_company_facts(payload, "EXM").financials.quarterly
 
-        self.assertEqual(quarters[0].period, "2026 Q2")
-        self.assertIsNone(quarters[0].revenue)
+        # A 181-day cumulative span is neither a quarter nor a year, so no quarterly period is
+        # reported. Inventing one and leaving every field null would imply the quarter was
+        # observed and empty, rather than never observed at all.
+        self.assertEqual(quarters, ())
 
     def test_instantaneous_balance_sheet_facts_are_not_filtered_by_duration(self):
         payload = {
@@ -515,20 +526,35 @@ class PriceOverlayTests(unittest.TestCase):
         source_notes=("SEC.",),
     )
 
-    def _overlay(self, price: CompanySnapshot | None, error: Exception | None = None):
-        fundamentals = self.FUNDAMENTALS
+    def _overlay(
+        self,
+        price: CompanySnapshot | None,
+        error: Exception | None = None,
+        as_of: str | None = None,
+    ):
+        fundamentals = (
+            replace(self.FUNDAMENTALS, point_in_time_as_of=as_of)
+            if as_of is not None
+            else self.FUNDAMENTALS
+        )
 
         class Fundamentals:
-            def get_company_snapshot(self, symbol: str) -> CompanySnapshot:
+            def get_company_snapshot(
+                self, symbol: str, as_of: str | None = None
+            ) -> CompanySnapshot:
                 return fundamentals
 
         class Price:
-            def get_company_snapshot(self, symbol: str) -> CompanySnapshot:
+            def get_company_snapshot(
+                self, symbol: str, as_of: str | None = None
+            ) -> CompanySnapshot:
                 if error is not None:
                     raise error
                 return price
 
-        return PriceOverlayProvider(Fundamentals(), Price()).get_company_snapshot("EXM")
+        return PriceOverlayProvider(Fundamentals(), Price()).get_company_snapshot(
+            "EXM", as_of=as_of
+        )
 
     def test_market_multiples_from_the_price_provider_are_preserved(self):
         price = CompanySnapshot(
@@ -576,6 +602,21 @@ class PriceOverlayTests(unittest.TestCase):
     def test_programming_errors_are_not_swallowed_as_missing_prices(self):
         with self.assertRaises(AttributeError):
             self._overlay(None, error=AttributeError("bug in provider"))
+
+    def test_historical_adjusted_price_is_not_mixed_with_unadjusted_sec_per_share_data(self):
+        price = CompanySnapshot(
+            profile=CompanyProfile(symbol="EXM"),
+            market_price=20.0,
+            market_price_basis="historical split-and-dividend-adjusted close",
+            point_in_time_as_of="2023-01-01",
+        )
+
+        merged = self._overlay(price, as_of="2023-01-01")
+
+        self.assertIsNone(merged.market_cap)
+        self.assertIsNone(merged.trailing_pe)
+        self.assertIsNone(merged.price_to_sales)
+        self.assertIn("pre-split basis", " ".join(merged.source_notes))
 
 
 if __name__ == "__main__":

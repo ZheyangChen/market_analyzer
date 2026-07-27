@@ -10,6 +10,7 @@ from market_analyzer.analysis import (
     run_modules,
 )
 from market_analyzer.analysis.engine import AnalyzerModule
+from market_analyzer.analysis.params import DEFAULT_SCORING_PARAMS, ScoringParams
 from market_analyzer.analysis.valuation_multiples import simple_peer_pe_valuation
 from market_analyzer.config import AnalyzerConfig
 from market_analyzer.data.providers import CompanyDataProvider
@@ -25,17 +26,23 @@ class AnalysisPipeline:
         PeerComparisonModule(),
         ValuationMultiplesModule(),
     )
+    params: ScoringParams = DEFAULT_SCORING_PARAMS
 
     def run(self, config: AnalyzerConfig) -> AnalysisReport:
-        companies = tuple(self.provider.get_company_snapshot(symbol) for symbol in config.symbols)
+        companies = tuple(
+            self.provider.get_company_snapshot(symbol, as_of=config.report_date)
+            for symbol in config.symbols
+        )
         peer_group = PeerGroup(base_symbol=config.base_symbol.upper(), companies=companies)
         company = peer_group.base_company()
         if company is None:
             raise ValueError(f"provider returned no data for {config.base_symbol}")
 
         findings = run_modules(peer_group, self.modules)
-        valuation_range = simple_peer_pe_valuation(peer_group)
-        label, confidence, short_summary = classify_valuation(company, valuation_range, findings)
+        valuation_range = simple_peer_pe_valuation(peer_group, self.params)
+        label, confidence, short_summary = classify_valuation(
+            company, valuation_range, findings, self.params
+        )
         source_notes = tuple(note for snapshot in companies for note in snapshot.source_notes)
 
         return AnalysisReport(

@@ -92,12 +92,16 @@ Owns:
 - plain-English explanation of finance metrics
 - charts and valuation reports
 - machine-readable valuation reports for the future assistant
+- market-wide candidate discovery when no stock list is supplied
+- per-candidate opportunity, buying-attractiveness, and selling-pressure scores
+- historically evaluated research signals for the separate Trading System
 
 Does not own:
 
 - phone alert scheduling
 - strategy execution
 - broker integration
+- order sizing and portfolio execution
 
 Current state:
 

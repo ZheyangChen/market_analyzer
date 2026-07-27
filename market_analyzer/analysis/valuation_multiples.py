@@ -4,11 +4,8 @@ from statistics import median
 
 from market_analyzer.models.analysis import AnalysisFinding
 from market_analyzer.models.company import PeerGroup
+from market_analyzer.analysis.params import DEFAULT_SCORING_PARAMS, ScoringParams
 from market_analyzer.models.valuation import ValuationEstimate, ValuationRange
-
-# Floor on trailing EPS before a P/E-based valuation is attempted. Below this, the implied
-# multiple is dominated by rounding rather than by earnings power.
-MIN_VALUATION_EPS = 0.01
 
 
 class ValuationMultiplesModule:
@@ -35,7 +32,9 @@ class ValuationMultiplesModule:
         )
 
 
-def simple_peer_pe_valuation(peer_group: PeerGroup) -> ValuationRange | None:
+def simple_peer_pe_valuation(
+    peer_group: PeerGroup, params: ScoringParams = DEFAULT_SCORING_PARAMS
+) -> ValuationRange | None:
     company = peer_group.base_company()
     peers = peer_group.peers()
     if company is None or company.financials is None or not peers:
@@ -48,12 +47,16 @@ def simple_peer_pe_valuation(peer_group: PeerGroup) -> ValuationRange | None:
     # A P/E multiple is meaningless without positive earnings: negative EPS would invert the
     # range and read as "undervalued", and near-zero EPS explodes the fair value. Report no
     # valuation instead, so the pipeline falls through to `insufficient data`.
-    if latest.diluted_eps < MIN_VALUATION_EPS:
+    if latest.diluted_eps < params.min_valuation_eps:
         return None
 
-    # Negative peer P/Es carry the same problem and must not enter the multiple range.
+    # Peer multiples outside the usable band (negative, or absurdly high) would distort the
+    # range rather than inform it.
     peer_pes = sorted(
-        peer.trailing_pe for peer in peers if peer.trailing_pe is not None and peer.trailing_pe > 0
+        peer.trailing_pe
+        for peer in peers
+        if peer.trailing_pe is not None
+        and params.min_usable_peer_pe < peer.trailing_pe <= params.max_usable_peer_pe
     )
     if not peer_pes:
         return None

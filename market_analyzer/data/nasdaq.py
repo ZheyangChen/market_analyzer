@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import urllib.parse
 import urllib.request
+from dataclasses import replace
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 
@@ -25,10 +26,22 @@ class NasdaqFinancialsProvider:
         self.cache = cache or JsonCache(Path(".cache/market_analyzer/nasdaq"))
         self.timeout_seconds = timeout_seconds
 
-    def get_company_snapshot(self, symbol: str) -> CompanySnapshot:
+    def get_company_snapshot(self, symbol: str, as_of: str | None = None) -> CompanySnapshot:
         normalized = _normalize_symbol(symbol)
         payload = self._financials(normalized)
-        return parse_nasdaq_financials(payload, normalized)
+        snapshot = parse_nasdaq_financials(payload, normalized)
+        if as_of is None:
+            return snapshot
+        # Nasdaq's endpoint carries no filing dates, so an as-of view cannot be reconstructed.
+        # Say so rather than passing current data off as historical.
+        return replace(
+            snapshot,
+            source_notes=(
+                *snapshot.source_notes,
+                f"Nasdaq financials are not point-in-time; the {as_of} request could not be "
+                "honoured and these figures may include later restatements.",
+            ),
+        )
 
     def _financials(self, symbol: str) -> dict[str, object]:
         cache_key = f"financials_{symbol}"

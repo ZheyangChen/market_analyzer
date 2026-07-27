@@ -6,13 +6,17 @@
 
 See also:
 
-- [Market Analyzer Architecture](market-analyzer-architecture.md)
+- [Market Analyzer Architecture](market-analyzer-architecture.md) — package structure and extension points
+- [Market Analyzer Methodology](market-analyzer-methodology.md) — how the analyzer reasons: the four-layer analysis model
 
 ## Current Role
 
 Decision-support tool for fundamental and valuation analysis.
 
-Given one or more stocks, it should collect relevant data, compare each stock to peers and its own history, estimate valuation ranges, and explain whether the current market price looks potentially undervalued, fairly valued, or overvalued.
+It supports two entry modes: analyze a user-supplied candidate list, or screen an eligible market
+universe and select potential candidates before detailed analysis. In either mode it should
+compare each candidate to peers and its own history, estimate forward attractiveness and
+valuation, and explain the result.
 
 This tool should help a non-finance expert understand valuation numbers such as P/E, forward P/E, PEG, price/sales, margins, growth, debt, free cash flow, and market expectations.
 
@@ -32,10 +36,13 @@ Design implication: the analyzer should not only ask whether a stock is expensiv
 - It should not place trades.
 - It should not produce a single unexplained buy/sell answer.
 - It should not hide uncertainty.
+- It should not own portfolio simulation, broker integration, or trade execution.
 
 ## Main Inputs
 
-- symbols
+- optional candidate symbols; omitting them activates market-discovery mode
+- optional candidate-count range for market discovery
+- optional market eligibility and screening constraints
 - optional peer group
 - optional time horizon
 - optional analysis style:
@@ -77,6 +84,10 @@ Design implication: the analyzer should not only ask whether a stock is expensiv
 ## Outputs
 
 - executive summary
+- screening score and selection reason when market-discovery mode is used
+- overall opportunity, buying-attractiveness, and selling-pressure scores for every candidate
+- per-layer and per-dimension scores with raw evidence
+- candidate ranking and optional buy/hold/trim/sell/no-action decision-support label
 - valuation label with confidence level
 - key numbers explained in plain language
 - charts:
@@ -88,10 +99,24 @@ Design implication: the analyzer should not only ask whether a stock is expensiv
 - assumptions table
 - risks and caveats
 - source list
+- versioned machine-readable evidence for an AI strategy consumer:
+  - model and parameter versions
+  - candidate and reference-universe definitions
+  - raw values, normalized scores, uncertainty, and missing data
+  - provider agreement, freshness, and provenance
+  - scenarios, catalysts, risks, and thesis-invalidation conditions
+  - historical calibration and backtest diagnostics
 
 ## Integration Role
 
-The future general stock assistant should use this tool through its JSON report output first, not by importing internal modules directly.
+The future general stock assistant and separate Trading System should use this tool through a
+stable JSON output contract first, not by importing internal modules directly. The analyzer
+produces research signals; the Trading System remains responsible for portfolio simulation, risk,
+position sizing, orders, and execution.
+
+The Trading System's future AI component should reason from the full evidence package rather than
+turning a high analyzer score directly into an order. Analyzer scores are inputs to strategy
+design, not execution commands.
 
 Initial integration pattern:
 
@@ -137,6 +162,10 @@ The first scaffold includes:
 - cross-validation command that compares SEC fundamentals against Nasdaq financials
 - dataclass models for companies, financials, prices, findings, reports, and valuations
 - modular analysis engine
+- four-layer candidate pipeline with separate candidate and reference universes
+- quality-dimension vertical slice with cross-sectional normalization
+- historical point-in-time command with isolated forward-return evaluation
+- versioned JSON evidence report for future Trading System consumption
 - starter modules for profitability, peer comparison, and valuation multiples
 - JSON and Markdown report rendering
 - chart spec placeholder for future plotting
@@ -148,7 +177,42 @@ python -m market_analyzer.cli AAPL --provider sec
 python -m market_analyzer.cli AAPL --peers MSFT GOOGL --provider demo
 python -m market_analyzer.cli AAPL --peers MSFT GOOGL --format json
 python -m market_analyzer.cross_validate AAPL NVDA --output-dir reports/generated
+python -m market_analyzer.layered_cli NVDA --as-of 2023-01-01 --evaluate \
+  --output reports/generated/NVDA_2023-01-01_layered.json
+python -m market_analyzer.diagnostic_cli --as-of 2023-01-01 --horizon-days 365 \
+  --benchmark SPY \
+  --output reports/generated/diagnostic_2023-01-01_quality_v2.json
 ```
+
+## First Multi-Company Diagnostic
+
+The frozen `quality-vertical-slice.v2` prototype was run as of 2023-01-01 for one year on
+`NVDA`, `MSFT`, `META`, `AVGO`, `PFE`, `CVS`, `PYPL`, `TGT`, `WMT`, `COST`, `QCOM`, and `TXN`.
+All candidates were normalized once against one shared population containing those 12 candidates
+and the union of 22 disclosed references. All point-in-time analyses completed before the runner
+fetched any candidate or benchmark outcome.
+
+This first result is a model diagnostic, not evidence of a usable strategy:
+
+- all 12 companies received scores and forward-return evaluations
+- Spearman correlation between quality score and excess return was `+0.413`
+- four companies received a `buy` label and three beat SPY
+- median excess return was `-2.20` percentage points across all candidates, `+55.01` points for
+  the four high-score candidates, and `-13.29` points for the three low-score candidates
+- margin components were normalized separately; missing component weight shrinks the result toward
+  neutral and observations below the coverage floor do not receive a score
+- the experiment records SEC as the analysis provider, Yahoo as the outcome provider, the shared
+  reference symbols, and the normalization policy
+
+An earlier artifact normalized every candidate in a separate peer group. Its scores were not
+cross-candidate comparable, so its correlation is invalid and provides no evidence about the
+quality signal. It is retained only as a failure record.
+
+The corrected cohort was still deliberately chosen with hindsight and all observations share one
+market regime. A correlation of `+0.413` at `n=12` is not evidence of predictive skill. The next
+defensible test is a frozen multi-date walk-forward panel. Model changes should be proposed from
+this diagnostic, versioned, and tested as challengers rather than retrofitted to improve this one
+period.
 
 ## Current Limitations
 
@@ -161,6 +225,9 @@ python -m market_analyzer.cross_validate AAPL NVDA --output-dir reports/generate
 - No DCF or reverse DCF module yet.
 - No rendered chart output yet.
 - Confidence labels need stronger data-quality rules.
+- The four-layer pipeline currently has only one active dimension: quality/profitability.
+- Starter reference sets are manually disclosed, not historical industry-membership datasets.
+- Historical fundamentals do not yet have a second point-in-time provider for cross-validation.
 
 ## Recommended Next Steps
 

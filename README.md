@@ -28,6 +28,7 @@ Start with:
 - [Market Alerts Tool](docs/tools/market-alerts.md)
 - [Trading System Tool](docs/tools/trading-system.md)
 - [Market Analyzer Tool](docs/tools/market-analyzer.md)
+- [Market Analyzer Methodology](docs/tools/market-analyzer-methodology.md)
 - [Integration Strategy](docs/integration-strategy.md)
 - [Roadmap](docs/roadmap.md)
 - [Decision Log](docs/decision-log.md)
@@ -46,5 +47,15 @@ The new analyzer scaffold uses demo data so the pipeline can be tested before li
 ```bash
 python -m market_analyzer.cli AAPL --peers MSFT GOOGL
 python -m market_analyzer.cli AAPL --peers MSFT GOOGL --provider demo
+python -m market_analyzer.layered_cli NVDA --as-of 2023-01-01 --evaluate \
+  --output reports/generated/NVDA_2023-01-01_layered.json
+python -m market_analyzer.diagnostic_cli --as-of 2023-01-01 --horizon-days 365 \
+  --benchmark SPY \
+  --output reports/generated/diagnostic_2023-01-01_quality_v2.json
 python -m unittest
 ```
+
+The layered command performs point-in-time analysis first, then optionally fetches realized
+forward returns into a separate evaluation section. The current result is a quality-only
+prototype and is not a validated trading strategy. The diagnostic command runs a disclosed
+multi-company cohort without allowing forward outcomes into the analysis phase.
