@@ -45,6 +45,7 @@ class LayeredRequest:
 
 @dataclass(frozen=True)
 class LayeredResult:
+    model_version: str
     as_of: str | None
     horizon_days: int
     candidate_symbols: tuple[str, ...]
@@ -75,6 +76,7 @@ class LayeredPipeline:
     dimensions: tuple[DimensionModule, ...] = ACTIVE_DIMENSIONS
     expectation_params: ExpectationParams = field(default_factory=ExpectationParams)
     decision_params: DecisionParams = field(default_factory=DecisionParams)
+    model_version: str = "quality-vertical-slice.v2"
 
     def run(self, request: LayeredRequest, context: MarketContext | None = None) -> LayeredResult:
         context = context or MarketContext(as_of=request.as_of)
@@ -130,6 +132,7 @@ class LayeredPipeline:
         )
 
         return LayeredResult(
+            model_version=self.model_version,
             as_of=request.as_of,
             horizon_days=request.horizon_days,
             candidate_symbols=candidate_symbols,

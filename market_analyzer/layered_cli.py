@@ -10,6 +10,7 @@ from market_analyzer.data.providers import ProviderError
 from market_analyzer.data.sec import PriceOverlayProvider, SecCompanyFactsProvider
 from market_analyzer.data.yahoo import YahooFinanceProvider
 from market_analyzer.layered_pipeline import LayeredPipeline, LayeredRequest
+from market_analyzer.model_specs import BASELINE_MODEL_VERSION, MODEL_SPECS, model_spec
 from market_analyzer.reference_sets import references_for
 from market_analyzer.reports.layered_json import layered_result_to_json
 from market_analyzer.storage import write_text_report
@@ -29,6 +30,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--held", nargs="*", default=(), help="Candidates already held")
     parser.add_argument("--horizon-days", type=int, default=365)
+    parser.add_argument(
+        "--model",
+        choices=tuple(MODEL_SPECS),
+        default=BASELINE_MODEL_VERSION,
+    )
     parser.add_argument(
         "--evaluate",
         action="store_true",
@@ -59,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
         horizon_days=args.horizon_days,
         held_symbols=frozenset(args.held),
     )
-    result = LayeredPipeline(provider=_build_provider(args.provider)).run(request)
+    result = model_spec(args.model).build_pipeline(_build_provider(args.provider)).run(request)
     forward_returns = ()
     evaluation_errors: dict[str, str] = {}
     if args.evaluate:

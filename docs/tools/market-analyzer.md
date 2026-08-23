@@ -214,6 +214,73 @@ defensible test is a frozen multi-date walk-forward panel. Model changes should 
 this diagnostic, versioned, and tested as challengers rather than retrofitted to improve this one
 period.
 
+## First Walk-Forward Panel
+
+The frozen `quality-vertical-slice.v2` model was subsequently run on five non-overlapping annual
+windows starting on January 1 of 2018 through 2022. The runner freezes every date's point-in-time
+analysis before fetching the first forward outcome.
+
+```bash
+python -m market_analyzer.walkforward_cli \
+  --output reports/generated/walkforward_2018_2022_quality_v2.json
+```
+
+Engineering result:
+
+- five periods and 60 candidate observations
+- all 60 forward returns evaluated; 59 quality scores produced
+- no provider collection errors
+- AVGO abstained in 2018 because no annual revenue was available by that date
+- one shared candidate-plus-reference population was used independently at each date
+
+Model diagnostic:
+
+- per-date Spearman correlations: `-0.155`, `-0.112`, `+0.378`, `+0.119`, `-0.175`
+- mean per-date Spearman: `+0.011`
+- median per-date Spearman: `-0.112`
+- pooled descriptive Spearman: `+0.016`
+- high-score median excess return: `+4.91` percentage points, `n=15`
+- low-score median excess return: `+4.99` percentage points, `n=15`
+- high-minus-low median spread: `-0.09` percentage points
+- buy-label positive-excess rate: `62.5%`, compared with a scored-observation base rate of `59.3%`
+
+This panel does not show useful rank-order information from the current annual-margin quality
+signal. The harness is working, but the fixed cohort remains hindsight-selected and is not a
+historically unbiased investable universe. The result should guide a separately versioned TTM and
+trend-based challenger; v2 remains frozen.
+
+## TTM Quality Challenger
+
+`quality-ttm-challenger.v1` is implemented as a separate, inactive challenger. It uses the same
+margin components and weights as the frozen annual baseline, changing only the accounting period.
+This isolates whether fresher fundamentals improve the signal before adding trend or other
+dimensions.
+
+TTM flows use latest fiscal year plus current discrete quarters minus prior-year comparable
+quarters. SEC economic start/end dates are preserved and used for alignment because filer fiscal
+labels can be inconsistent, particularly for non-calendar fiscal years. Incomplete comparable
+periods or component coverage below the existing floor produce an abstention.
+
+The challenger and baseline were compared over three non-overlapping 1,095-day windows beginning
+in 2015, 2018, and 2021:
+
+| Metric | Annual baseline v2 | TTM challenger v1 |
+| --- | ---: | ---: |
+| Scored observations | 33 of 36 | 33 of 36 |
+| Mean period Spearman | +0.165 | +0.202 |
+| Median period Spearman | +0.112 | +0.196 |
+| Pooled descriptive Spearman | +0.110 | +0.138 |
+| High-minus-low median excess return | +30.22 pp | +17.73 pp |
+| Buy-label positive-excess rate | 66.7% (n=3) | 75.0% (n=4) |
+
+PYPL's 2015 outcome was unavailable because the requested window predates its public listing, so
+35 of 36 forward outcomes were evaluated. The result is promising but mixed: TTM improves all
+three reported rank correlations and the buy hit rate while matching baseline coverage, but its
+high-low median spread is weaker. Three hindsight-selected periods and four buy labels are not
+enough to promote a model. It therefore remains inactive. The next challenger should add
+profitability direction and durability rather than treating static margin level as a sufficient
+long-term signal.
+
 ## Current Limitations
 
 - SEC XBRL data is official but raw; tag normalization needs continuous hardening.
@@ -231,10 +298,10 @@ period.
 
 ## Recommended Next Steps
 
-1. Add a README for the analyzer package.
-2. Add a real fundamentals provider or provider abstraction for APIs such as Financial Modeling Prep, Alpha Vantage fundamentals, Polygon, or SEC filings.
-3. Add data-quality scoring so reports clearly show missing or weak inputs.
-4. Add historical valuation and growth modules.
-5. Add DCF and reverse DCF modules.
-6. Add chart rendering and saved report exports.
-7. Keep JSON output stable for future assistant integration.
+1. Add a separately versioned profitability-trend and durability challenger.
+2. Improve TTM component coverage without weakening point-in-time or comparability gates.
+3. Reconstruct a broader point-in-time eligible universe to reduce hindsight and survivorship bias.
+4. Test financial strength, durable growth, and valuation as standalone dimensions.
+5. Evaluate long-term models over both three-year and five-year forward excess returns.
+6. Combine dimensions only after they show standalone out-of-sample value.
+7. Add DCF/reverse-DCF scenarios and charts after the underlying long-term inputs are credible.

@@ -117,7 +117,7 @@ def layered_result_to_dict(
             "reference_symbols": list(result.reference_symbols),
         },
         "model": {
-            "version": MODEL_VERSION,
+            "version": result.model_version,
             "active_dimensions": sorted(
                 {
                     score.dimension

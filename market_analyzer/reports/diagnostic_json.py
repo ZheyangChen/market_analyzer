@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from market_analyzer.backtest.diagnostic import DiagnosticBatch
-from market_analyzer.reports.layered_json import MODEL_VERSION, layered_result_to_dict
+from market_analyzer.reports.layered_json import layered_result_to_dict
 
 SCHEMA_VERSION = "market-analyzer.diagnostic-batch.v2"
 
@@ -61,7 +61,9 @@ def diagnostic_batch_to_dict(batch: DiagnosticBatch) -> dict[str, Any]:
             "as_of": batch.as_of,
             "horizon_days": batch.horizon_days,
             "benchmark_symbol": batch.benchmark_symbol,
-            "model_policy": f"Frozen {MODEL_VERSION}; no tuning during this run.",
+            "model_policy": (
+                f"Frozen {batch.analysis.model_version}; no tuning during this run."
+            ),
             "analysis_provider": batch.analysis_provider,
             "outcome_provider": batch.outcome_provider,
             "normalization_policy": (

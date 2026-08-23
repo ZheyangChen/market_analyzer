@@ -52,6 +52,8 @@ python -m market_analyzer.layered_cli NVDA --as-of 2023-01-01 --evaluate \
 python -m market_analyzer.diagnostic_cli --as-of 2023-01-01 --horizon-days 365 \
   --benchmark SPY \
   --output reports/generated/diagnostic_2023-01-01_quality_v2.json
+python -m market_analyzer.walkforward_cli \
+  --output reports/generated/walkforward_2018_2022_quality_v2.json
 python -m unittest
 ```
 

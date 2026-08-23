@@ -224,6 +224,8 @@ class MarketAnalyzerTests(unittest.TestCase):
         self.assertEqual(latest.gross_profit, 600)
         self.assertEqual(latest.free_cash_flow, 250)
         self.assertEqual(latest.shares_outstanding, 100)
+        self.assertEqual(latest.start_date, "2025-01-01")
+        self.assertEqual(latest.end_date, "2025-12-31")
 
     def test_parse_nasdaq_financials(self):
         payload = {

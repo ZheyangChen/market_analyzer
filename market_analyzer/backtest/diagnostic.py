@@ -1,12 +1,13 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from math import sqrt
 
 from market_analyzer.backtest.evaluate import ForwardReturn, build_forward_return
 from market_analyzer.data.providers import CompanyDataProvider, ProviderError
 from market_analyzer.data.yahoo import YahooFinanceProvider
 from market_analyzer.layered_pipeline import LayeredPipeline, LayeredRequest, LayeredResult
+from market_analyzer.model_specs import BASELINE_MODEL_VERSION, model_spec
 from market_analyzer.reference_sets import references_for
 
 
@@ -49,8 +50,29 @@ def run_diagnostic_batch(
     analysis_provider: CompanyDataProvider,
     price_provider: YahooFinanceProvider,
     benchmark_symbol: str = "SPY",
+    model_version: str = BASELINE_MODEL_VERSION,
 ) -> DiagnosticBatch:
-    """Freeze every point-in-time analysis before fetching any forward outcome."""
+    """Freeze one point-in-time analysis, then evaluate its forward outcomes."""
+    frozen = freeze_diagnostic_batch(
+        symbols=symbols,
+        as_of=as_of,
+        horizon_days=horizon_days,
+        analysis_provider=analysis_provider,
+        benchmark_symbol=benchmark_symbol,
+        model_version=model_version,
+    )
+    return evaluate_diagnostic_batch(frozen, price_provider)
+
+
+def freeze_diagnostic_batch(
+    symbols: tuple[str, ...],
+    as_of: str,
+    horizon_days: int,
+    analysis_provider: CompanyDataProvider,
+    benchmark_symbol: str = "SPY",
+    model_version: str = BASELINE_MODEL_VERSION,
+) -> DiagnosticBatch:
+    """Create a point-in-time batch without requesting any future price."""
     normalized_symbols = _normalized_unique(symbols)
     local_references: dict[str, tuple[str, ...]] = {}
     for symbol in normalized_symbols:
@@ -63,7 +85,7 @@ def run_diagnostic_batch(
     # against each other. Running one pipeline per candidate would produce incomparable local
     # percentiles (for example, best retailer versus worst semiconductor).
     shared_references = references_for(normalized_symbols)
-    pipeline = LayeredPipeline(provider=analysis_provider)
+    pipeline = model_spec(model_version).build_pipeline(analysis_provider)
     analysis = pipeline.run(
         LayeredRequest(
             candidate_symbols=normalized_symbols,
@@ -81,11 +103,34 @@ def run_diagnostic_batch(
         for symbol in normalized_symbols
     ]
     analysis_provider_name = type(analysis_provider).__name__
-    outcome_provider_name = type(price_provider).__name__
+    cases = tuple(analyses)
+    return DiagnosticBatch(
+        as_of=as_of,
+        horizon_days=horizon_days,
+        benchmark_symbol=benchmark_symbol.upper(),
+        analysis=analysis,
+        shared_reference_symbols=shared_references,
+        analysis_provider=analysis_provider_name,
+        outcome_provider="",
+        cases=cases,
+        summary=summarize_diagnostic(cases),
+    )
 
-    end = _horizon_end(as_of, horizon_days)
+
+def evaluate_diagnostic_batch(
+    frozen: DiagnosticBatch,
+    price_provider: YahooFinanceProvider,
+) -> DiagnosticBatch:
+    """Attach outcomes to an already-frozen analysis batch."""
+    if any(case.forward_return is not None for case in frozen.cases):
+        raise ValueError("diagnostic batch has already been evaluated")
+
+    outcome_provider_name = type(price_provider).__name__
+    end = _horizon_end(frozen.as_of, frozen.horizon_days)
     try:
-        benchmark = price_provider.get_price_series(benchmark_symbol, as_of, end)
+        benchmark = price_provider.get_price_series(
+            frozen.benchmark_symbol, frozen.as_of, end
+        )
     except ProviderError as exc:
         cases = tuple(
             DiagnosticCase(
@@ -94,15 +139,10 @@ def run_diagnostic_batch(
                 analysis=case.analysis,
                 evaluation_error=f"benchmark unavailable: {exc}",
             )
-            for case in analyses
+            for case in frozen.cases
         )
-        return DiagnosticBatch(
-            as_of=as_of,
-            horizon_days=horizon_days,
-            benchmark_symbol=benchmark_symbol.upper(),
-            analysis=analysis,
-            shared_reference_symbols=shared_references,
-            analysis_provider=analysis_provider_name,
+        return replace(
+            frozen,
             outcome_provider=outcome_provider_name,
             cases=cases,
             benchmark_error=str(exc),
@@ -110,9 +150,11 @@ def run_diagnostic_batch(
         )
 
     evaluated: list[DiagnosticCase] = []
-    for case in analyses:
+    for case in frozen.cases:
         try:
-            prices = price_provider.get_price_series(case.symbol, as_of, end)
+            prices = price_provider.get_price_series(
+                case.symbol, frozen.as_of, end
+            )
         except ProviderError as exc:
             evaluated.append(
                 DiagnosticCase(
@@ -125,8 +167,8 @@ def run_diagnostic_batch(
             continue
         forward = build_forward_return(
             case.symbol,
-            as_of,
-            horizon_days,
+            frozen.as_of,
+            frozen.horizon_days,
             prices,
             benchmark,
         )
@@ -145,15 +187,11 @@ def run_diagnostic_batch(
         )
 
     cases = tuple(evaluated)
-    return DiagnosticBatch(
-        as_of=as_of,
-        horizon_days=horizon_days,
-        benchmark_symbol=benchmark_symbol.upper(),
-        analysis=analysis,
-        shared_reference_symbols=shared_references,
-        analysis_provider=analysis_provider_name,
+    return replace(
+        frozen,
         outcome_provider=outcome_provider_name,
         cases=cases,
+        benchmark_error=None,
         summary=summarize_diagnostic(cases),
     )
 

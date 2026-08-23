@@ -448,6 +448,8 @@ def _build_period(
     return FinancialStatementPeriod(
         period=period.label,
         fiscal_year=period.fiscal_year,
+        start_date=period.start,
+        end_date=period.end,
         revenue=revenue,
         gross_profit=gross_profit,
         operating_income=operating_income,

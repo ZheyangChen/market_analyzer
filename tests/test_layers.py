@@ -5,6 +5,7 @@ from market_analyzer.analysis.comparison import DecisionParams, rank_candidates
 from market_analyzer.analysis.dimensions import (
     MIN_CROSS_SECTION,
     QualityDimension,
+    TtmQualityDimension,
     measure_universe,
     normalize_composite_cross_section,
     normalize_cross_section,
@@ -17,6 +18,7 @@ from market_analyzer.analysis.expectation import (
 from market_analyzer.backtest import ForwardReturn
 from market_analyzer.data.providers import ProviderError
 from market_analyzer.layered_pipeline import LayeredPipeline, LayeredRequest
+from market_analyzer.model_specs import TTM_QUALITY_MODEL_VERSION, model_spec
 from market_analyzer.models.company import CompanyProfile, CompanySnapshot, PeerGroup
 from market_analyzer.models.dimensions import Action, DimensionMeasurement, DimensionScore
 from market_analyzer.models.financials import FinancialStatement, FinancialStatementPeriod
@@ -166,6 +168,68 @@ class QualityDimensionTests(unittest.TestCase):
         )
 
         self.assertFalse(results["A"].available)
+
+
+class TtmQualityDimensionTests(unittest.TestCase):
+    def test_uses_ttm_instead_of_stale_annual_margins(self):
+        snapshot = CompanySnapshot(
+            profile=CompanyProfile(symbol="A"),
+            financials=FinancialStatement(
+                annual=(
+                    FinancialStatementPeriod(
+                        period="2023 FY",
+                        fiscal_year=2023,
+                        revenue=1000.0,
+                        operating_income=100.0,
+                    ),
+                ),
+                quarterly=(
+                    FinancialStatementPeriod(
+                        period="2024 Q1",
+                        fiscal_year=2024,
+                        revenue=400.0,
+                        operating_income=100.0,
+                    ),
+                    FinancialStatementPeriod(
+                        period="2023 Q1",
+                        fiscal_year=2023,
+                        revenue=200.0,
+                        operating_income=20.0,
+                    ),
+                ),
+            ),
+        )
+
+        result = TtmQualityDimension().measure(snapshot, PeerGroup("A"))
+
+        self.assertEqual(result.inputs["period"], "TTM through 2024 Q1")
+        self.assertAlmostEqual(result.components["operating_margin"], 180.0 / 1200.0)
+
+    def test_incomplete_comparable_quarters_yield_no_measurement(self):
+        snapshot = CompanySnapshot(
+            profile=CompanyProfile(symbol="A"),
+            financials=FinancialStatement(
+                annual=(
+                    FinancialStatementPeriod(
+                        period="2023 FY",
+                        fiscal_year=2023,
+                        revenue=1000.0,
+                    ),
+                ),
+                quarterly=(
+                    FinancialStatementPeriod(
+                        period="2024 Q2",
+                        fiscal_year=2024,
+                        revenue=300.0,
+                    ),
+                ),
+            ),
+        )
+
+        result = TtmQualityDimension().measure(snapshot, PeerGroup("A"))
+
+        self.assertFalse(result.available)
+        self.assertIn("complete comparable", result.note)
 
 
 class ExpectationTests(unittest.TestCase):
@@ -453,6 +517,24 @@ class LayeredPipelineTests(unittest.TestCase):
         self.assertEqual(payload["candidates"][0]["layer_2"]["scores"][0]["score_0_100"], 100.0)
         self.assertEqual(len(payload["reference_universe"]), 2)
         self.assertIn('"decision_support_label": "buy"', layered_result_to_json(result))
+
+    def test_report_records_selected_model_and_dimension(self):
+        provider = self.Provider({
+            "A": graded_company("A", 300.0),
+            "R1": graded_company("R1", 200.0),
+            "R2": graded_company("R2", 100.0),
+        })
+        result = model_spec(TTM_QUALITY_MODEL_VERSION).build_pipeline(provider).run(
+            LayeredRequest(
+                candidate_symbols=("A",),
+                reference_symbols=("R1", "R2"),
+            )
+        )
+
+        payload = layered_result_to_dict(result)
+
+        self.assertEqual(payload["model"]["version"], TTM_QUALITY_MODEL_VERSION)
+        self.assertEqual(payload["model"]["active_dimensions"], ["quality_ttm"])
 
     def test_layered_json_keeps_realized_outcome_in_separate_evaluation_section(self):
         provider = self.Provider({
